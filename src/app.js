@@ -10,6 +10,8 @@
   } = window.JenkinsGenerator;
 
   const ICONS = {
+    torii: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c4.5 1.3 13.5 1.3 18 0"/><path d="M5 10.5h14"/><path d="M7.5 7.5V20"/><path d="M16.5 7.5V20"/><path d="M12 7.5v3"/></svg>',
+    gohei: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="22"/><path d="M12 5L7 8.5L10.5 11.5L6.5 15L9.5 17"/><path d="M12 5L17 8.5L13.5 11.5L17.5 15L14.5 17"/></svg>',
     terminal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
     arrowRight: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
     arrowLeft: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
@@ -88,6 +90,7 @@
       >
         <div>
           <div class="toggle-title">
+            <span class="gohei-indicator" aria-hidden="true">${ICONS.gohei}</span>
             <span>${esc(label)}</span>
             ${badge ? `<span class="pill-tag ${badgeTone === 'danger' ? 'danger' : ''}">${esc(badge)}</span>` : ''}
           </div>
@@ -122,28 +125,73 @@
     `;
   }
 
+  function renderYaeStoryBox({ image = 'yae', speaker = 'Yae Miko', role = 'Guuji Grand Narukami Shrine', text = '', alt = 'Yae Miko' }) {
+    const safeImg = esc(image);
+    return `
+      <aside class="yae-story-wrap" aria-label="Pesan dari ${esc(speaker)}">
+        <div class="yae-avatar">
+          <img
+            src="./src/images/${safeImg}.webp"
+            alt="${esc(alt)}"
+            width="144"
+            height="144"
+            loading="eager"
+            decoding="async"
+            onerror="if(!this.dataset.fb){this.dataset.fb='png';this.src='./src/images/${safeImg}.png';}else if(this.dataset.fb==='png'){this.dataset.fb='jpg';this.classList.add('yae-jpg-fallback');this.src='./src/images/${safeImg}.jpg';}else{this.onerror=null;}"
+          />
+        </div>
+        <div class="yae-story-box">
+          <div class="yae-speaker-plate">
+            <span class="yae-speaker-name">${esc(speaker)}</span>
+            ${role ? `<span class="yae-speaker-role">${esc(role)}</span>` : ''}
+          </div>
+          <p class="yae-story-text" data-full-text="${esc(text)}">${esc(text)}</p>
+        </div>
+      </aside>
+    `;
+  }
+
   function renderHeader() {
-    const pct = Math.round((currentPage / 4) * 100);
+    const steps = [1, 2, 3, 4];
+    const miniToriiSvg =
+      '<svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 5.5C8 8 20 8 26 5.5L24.8 8.2C19.4 10 8.6 10 3.2 8.2L2 5.5Z" fill="currentColor"/><rect x="5" y="10.8" width="18" height="2.2" rx="0.8" fill="currentColor"/><path d="M8.5 8.5L7.4 22H10L10.8 8.8Z" fill="currentColor"/><path d="M19.5 8.5L20.6 22H18L17.2 8.8Z" fill="currentColor"/><rect x="13" y="8.4" width="2" height="3" fill="currentColor"/></svg>';
+    const shideSvg =
+      '<svg viewBox="0 0 18 32" fill="none" aria-hidden="true"><path d="M9 0L14 7L6 13L13 20L5 27L9 32L3 26L10 20L3 13L11 7L7 0H9Z" fill="currentColor"/></svg>';
+    const shideItems = Array.from({ length: 7 }, (_, i) => `<span class="shide-paper s${i + 1}">${shideSvg}</span>`).join('');
+
     return `
       <header class="topbar">
         <div class="container">
           <div class="topbar-inner">
             <div class="brand">
-              <span class="brand-icon">${ICONS.terminal}</span>
-              <span>
-                <span class="brand-name">Jenkinsfile Generator</span>
+              <span class="brand-icon" aria-hidden="true">${ICONS.torii}</span>
+              <span class="brand-text">
+                <span class="brand-name">Narukami Jenkinsfile</span>
                 <span class="brand-sub">Self-Service CI/CD · shared-library@main</span>
               </span>
             </div>
 
-            <div class="progress-box" aria-label="Progres langkah ${currentPage} dari 4">
-              <span class="progress-label">Langkah ${currentPage} / 4</span>
-              <div class="progress-track" role="progressbar" aria-valuenow="${currentPage}" aria-valuemin="1" aria-valuemax="4">
-                <div class="progress-fill" style="width:${pct}%"></div>
+            <div class="progress-box" aria-label="Progres bab ${currentPage} dari 4">
+              <span class="progress-label">Bab ${currentPage} / 4</span>
+              <div
+                class="progress-torii-list"
+                role="progressbar"
+                aria-valuenow="${currentPage}"
+                aria-valuemin="1"
+                aria-valuemax="4"
+                aria-label="Progres langkah ${currentPage} dari 4"
+              >
+                ${steps
+                  .map((n) => {
+                    const cls = n < currentPage ? 'done' : n === currentPage ? 'current' : 'upcoming';
+                    return `<span class="torii-step ${cls}" aria-hidden="true">${miniToriiSvg}</span>`;
+                  })
+                  .join('')}
               </div>
             </div>
           </div>
         </div>
+        <div class="shide-strip" aria-hidden="true">${shideItems}</div>
       </header>
     `;
   }
@@ -160,6 +208,14 @@
             tanpa menghafal sintaks Groovy. Ikuti prasyarat singkat, pilih stack aplikasi, centang fitur CI/CD
             yang dibutuhkan, lalu salin atau edit hasilnya.
           </p>
+
+          ${renderYaeStoryBox({
+            image: 'yae',
+            speaker: 'Yae Miko',
+            role: 'Guuji Grand Narukami Shrine',
+            text: 'Selamat datang di puncak Gunung Yougou, kecilku. Biar kutuliskan gulungan Jenkinsfile yang rapi agar pipeline timmu berjalan mulus tanpa drama.',
+            alt: 'Yae Miko menulis gulungan Jenkinsfile',
+          })}
 
           <div class="hero-cta-wrap">
             <button type="button" class="clay-btn clay-btn-primary clay-btn-lg" data-go-page="2">
@@ -194,14 +250,30 @@
   // Halaman 2: Prasyarat
   function renderPage2() {
     return `
-      <div class="page-wrap narrow ${animatePage ? 'anim-box-open' : ''}">
-        <div class="page-header">
+      <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
+        <div class="page-back-row">
+          <button type="button" class="clay-btn topbar-back-btn" data-go-page="1">
+            ${ICONS.arrowLeft}
+            <span>Kembali</span>
+          </button>
+        </div>
+
+        <div class="page-wrap narrow">
+          <div class="page-header">
           <span class="page-kicker">Langkah 2 dari 4 · Prasyarat</span>
           <h1 class="page-title">Persiapkan Jenkins Anda Terlebih Dahulu</h1>
           <p class="page-desc">
             Pastikan tiga hal dasar ini sudah siap di server Jenkins dan repository aplikasi sebelum memakai skrip yang dihasilkan.
           </p>
         </div>
+
+        ${renderYaeStoryBox({
+          image: 'yae2',
+          speaker: 'Yae Miko',
+          role: 'Catatan Persiapan Kuil',
+          text: 'Ritual yang baik selalu dimulai dengan persiapan yang teliti. Tandai ketiga prasyarat di bawah bila server Jenkins-mu sudah siap.',
+          alt: 'Yae Miko memeriksa prasyarat',
+        })}
 
         <div class="prereq-grid">
           <article class="prereq-card">
@@ -214,14 +286,15 @@
               </div>
               <h3>Daftarkan Global Trusted Pipeline Library</h3>
               <p>
-                Masuk ke <strong>Manage Jenkins → System → Global Pipeline Libraries</strong>, lalu daftarkan
-                repository <code class="mono">shared-library</code> agar bisa dipanggil oleh project mana pun.
+                Masuk ke <strong>Manage Jenkins → System → Global Trusted Pipeline Libraries</strong>, lalu daftarkan
+                repository <code class="mono">shared-library-jenkins</code> dengan metode <strong>Modern SCM → Git</strong> agar bisa dipanggil oleh project mana pun.
               </p>
             </div>
             <div class="kv-clay">
               <span>Name</span><strong>${esc(state.libraryName)}</strong>
               <span>Version</span><strong>${esc(state.libraryVersion)}</strong>
               <span>Retrieval</span><strong>Modern SCM → Git</strong>
+              <span>Project Repo</span><a class="kv-link" href="https://github.com/Fawwazfara/shared-library-jenkins" target="_blank" rel="noopener noreferrer">https://github.com/Fawwazfara/shared-library-jenkins</a>
             </div>
           </article>
 
@@ -278,6 +351,7 @@
             ${ICONS.arrowRight}
           </button>
         </div>
+        </div>
       </div>
     `;
   }
@@ -285,8 +359,16 @@
   // Halaman 3: Pilih Stack & Skala Project
   function renderPage3() {
     return `
-      <div class="page-wrap narrow ${animatePage ? 'anim-box-open' : ''}">
-        <div class="page-header">
+      <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
+        <div class="page-back-row">
+          <button type="button" class="clay-btn topbar-back-btn" data-go-page="2">
+            ${ICONS.arrowLeft}
+            <span>Kembali</span>
+          </button>
+        </div>
+
+        <div class="page-wrap narrow">
+          <div class="page-header">
           <span class="page-kicker">Langkah 3 dari 4 · Profil Proyek</span>
           <h1 class="page-title">Pilih Stack &amp; Skala Project Anda</h1>
           <p class="page-desc">
@@ -294,21 +376,34 @@
           </p>
         </div>
 
+        ${renderYaeStoryBox({
+          image: 'yae1',
+          speaker: 'Yae Miko',
+          role: 'Pemilihan Gulungan',
+          text: 'Pilih stack utama dan skala proyekmu. Aku sudah menyiapkan preset dari MVP kilat hingga gerbang DevSecOps penuh.',
+          alt: 'Yae Miko memegang kartu preset',
+        })}
+
         <div class="step3-section">
-          <h2 class="section-label">1. Stack Aplikasi Utama</h2>
-          <div class="grid-3">
+          <h2 class="section-label">1. Stack Aplikasi Utama · Jimat Omamori</h2>
+          <div class="omamori-grid">
             ${Object.values(STACK_DEFINITIONS)
               .map(
                 (s) => `
-              <button type="button" class="select-card" data-stack="${s.id}" aria-pressed="${state.type === s.id}">
-                <div class="select-card-head">
-                  <span class="select-icon">${ICONS.boxes}</span>
-                  ${state.type === s.id ? `<span style="color:var(--clay-lilac-text)">${ICONS.check}</span>` : ''}
-                </div>
-                <div>
-                  <h3 class="select-title">${esc(s.label)}</h3>
-                  <p class="select-desc">${esc(s.tagline)}</p>
-                </div>
+              <button type="button" class="omamori-card" data-stack="${s.id}" aria-pressed="${state.type === s.id}">
+                <span class="omamori-cord" aria-hidden="true"></span>
+                <span class="omamori-pouch">
+                  <span class="omamori-knot" aria-hidden="true"></span>
+                  <span class="omamori-head">
+                    <span class="select-icon">${ICONS.boxes}</span>
+                    ${state.type === s.id ? `<span class="omamori-selected-badge" aria-hidden="true">✦</span>` : ''}
+                  </span>
+                  <span class="omamori-body">
+                    <span class="select-title">${esc(s.label)}</span>
+                    <span class="select-desc">${esc(s.tagline)}</span>
+                  </span>
+                </span>
+                <span class="omamori-tassel" aria-hidden="true"></span>
               </button>`
               )
               .join('')}
@@ -321,22 +416,39 @@
         </div>
 
         <div class="step3-section">
-          <h2 class="section-label">2. Rekomendasi Skala Project</h2>
-          <div class="grid-3">
+          <h2 class="section-label">2. Rekomendasi Skala Project · Omikuji</h2>
+          <div class="omikuji-grid">
             ${Object.values(LEVEL_PRESETS)
-              .map(
-                (p) => `
-              <button type="button" class="select-card" data-level="${p.id}" aria-pressed="${state.level === p.id}">
-                <div class="select-card-head">
-                  <span class="level-badge">${esc(p.badge)}</span>
-                  ${state.level === p.id ? `<span style="color:var(--clay-lilac-text)">${ICONS.check}</span>` : ''}
-                </div>
-                <div>
-                  <h3 class="select-title">${esc(p.label)}</h3>
-                  <p class="select-desc">${esc(p.description)}</p>
-                </div>
-              </button>`
-              )
+              .map((p) => {
+                const fortuneMap = {
+                  mvp: '小吉 · Cepat',
+                  standard: '中吉 · Seimbang',
+                  enterprise: '大吉 · Penuh',
+                };
+                const fortuneLabel = fortuneMap[p.id] || '吉 · Rekomendasi';
+                return `
+              <div class="omikuji-slot">
+                <button type="button" class="omikuji-card" data-level="${p.id}" aria-pressed="${state.level === p.id}">
+                  <span class="omikuji-kop">御神籤 · OMIKUJI</span>
+                  <span class="omikuji-body">
+                    <span class="omikuji-fortune">${esc(fortuneLabel)}</span>
+                    <span class="omikuji-tier">${esc(p.badge)}</span>
+                    <span class="omikuji-title">${esc(p.label)}</span>
+                    <span class="omikuji-desc">${esc(p.description)}</span>
+                  </span>
+                  ${state.level === p.id ? '<span class="omikuji-hanko" aria-label="Terpilih">選</span>' : ''}
+                </button>
+                <details class="omikuji-info-drawer">
+                  <summary class="omikuji-info-btn" data-info-preset="${p.id}" aria-label="Penjelasan ${esc(p.label)}">!</summary>
+                  <div class="omikuji-drawer-body">
+                    <strong>${esc(p.label)}</strong>
+                    <ul>
+                      ${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </details>
+              </div>`;
+              })
               .join('')}
           </div>
         </div>
@@ -350,6 +462,7 @@
             <span>Lanjut: Pilih CI/CD &amp; Generate</span>
             ${ICONS.arrowRight}
           </button>
+        </div>
         </div>
       </div>
     `;
@@ -450,6 +563,7 @@
                 </div>`
               : ''
           }
+          <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
           ${stackFields}
         </div>
       `;
@@ -483,6 +597,7 @@
                       })
                     : ''
                 }
+                <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
                 <div class="soft-note" style="margin-top:4px;">
                   <strong>Trivy Source Code Scan (<code class="mono">trivy fs</code>)</strong> — Memindai kode, lockfile, dan konfigurasi repo terhadap CVE Kritis tanpa perlu menunggu build Docker.
                 </div>
@@ -541,6 +656,7 @@
                   ${textFieldHtml({ id: 'cfg-dimg', path: 'docker.imageName', label: 'Nama Image', value: state.docker.imageName, placeholder: 'my-org/app-name' })}
                   ${textFieldHtml({ id: 'cfg-dtags', path: 'docker.additionalTags', label: 'Additional Tags (pisah koma)', value: state.docker.additionalTags, placeholder: 'latest' })}
                 </div>
+                <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
                 ${toggleHtml({ path: 'docker.scanImageEnabled', checked: state.docker.scanImageEnabled, label: 'Trivy Container Image Scan (trivy image)', description: 'Periksa CVE pada OS & library di dalam Docker image sebelum push.', badge: 'Trivy Image' })}
                 ${
                   state.docker.scanImageEnabled
@@ -617,6 +733,7 @@
             : ''
         }
 
+        <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
         ${toggleHtml({ path: 'notifications.enabled', checked: state.notifications.enabled, label: 'Kirim Notifikasi Build', description: 'Beritahu tim saat pipeline sukses atau gagal.' })}
         ${
           state.notifications.enabled
@@ -670,7 +787,7 @@
         ${flow
           .map(
             (s) =>
-              `<span class="flow-chip ${!s.active ? 'off' : s.gate ? 'gate' : ''}">${esc(s.label)}</span>`
+              `<span class="flow-chip ${!s.active ? 'off' : s.gate ? 'gate' : ''}"><span class="flow-gate-cap" aria-hidden="true"></span><span>${esc(s.label)}</span></span>`
           )
           .join('')}
       </div>
@@ -694,13 +811,20 @@
             </button>`
           ).join('')}
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="output-actions">
           <button type="button" class="clay-btn ${editMode ? 'clay-btn-mint' : ''}" id="toggle-edit-btn" style="min-height:38px;padding:6px 12px;">
             ${ICONS.edit} <span>${editMode ? 'Selesai Edit' : 'Edit Manual'}</span>
           </button>
-          <button type="button" class="clay-btn" id="copy-btn" style="min-height:38px;padding:6px 12px;">
-            ${isCopied ? `${ICONS.check} <span>Tersalin</span>` : `${ICONS.copy} <span>Copy</span>`}
-          </button>
+          <span class="copy-btn-wrap">
+            <button type="button" class="clay-btn" id="copy-btn" style="min-height:38px;padding:6px 12px;">
+              ${isCopied ? `${ICONS.check} <span>Tersalin</span>` : `${ICONS.copy} <span>Copy</span>`}
+            </button>
+            ${
+              isCopied
+                ? '<span class="omamori-toast" role="status"><span class="omamori-toast-cord" aria-hidden="true"></span>Tersalin</span>'
+                : ''
+            }
+          </span>
           <button type="button" class="clay-btn clay-btn-primary" id="download-btn" style="min-height:38px;padding:6px 12px;">
             ${ICONS.download} <span>Download</span>
           </button>
@@ -709,26 +833,35 @@
 
       <span class="sr-only" aria-live="polite">${isCopied ? `Kode ${tabMeta.filename} disalin ke clipboard` : ''}</span>
 
-      <div class="code-frame">
-        <div class="code-bar">
-          <span>${esc(tabMeta.filename)} ${hasManualEdit ? '· Diedit Manual' : ''}</span>
-          <div style="display:flex;align-items:center;gap:10px;">
-            ${hasManualEdit ? '<button type="button" id="sync-auto-btn" class="out-tab" style="min-height:28px;padding:2px 8px;">Sync Ulang</button>' : ''}
-            <span>${lines.length} baris</span>
-          </div>
+      <div class="ema-frame">
+        <div class="ema-cord" aria-hidden="true">
+          <svg viewBox="0 0 120 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 24 Q60 2 102 24" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M18 24 Q60 2 102 24" stroke="#f5c36c" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round" />
+            <circle cx="60" cy="8" r="4" fill="#f5c36c" />
+          </svg>
         </div>
-        ${
-          editMode
-            ? `<textarea id="manual-code-editor" class="code-editor pane-scroll" spellcheck="false" aria-label="Editor manual ${esc(tabMeta.filename)}">${esc(code)}</textarea>`
-            : `<div class="code-scroll pane-scroll">
-                <pre class="code-pre"><code>${lines
-                  .map(
-                    (line, i) =>
-                      `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-txt">${esc(line || ' ')}</span></div>`
-                  )
-                  .join('')}</code></pre>
-              </div>`
-        }
+        <div class="code-frame">
+          <div class="code-bar">
+            <span>${esc(tabMeta.filename)} ${hasManualEdit ? '· Diedit Manual' : ''}</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${hasManualEdit ? '<button type="button" id="sync-auto-btn" class="out-tab" style="min-height:28px;padding:2px 8px;">Sync Ulang</button>' : ''}
+              <span>${lines.length} baris</span>
+            </div>
+          </div>
+          ${
+            editMode
+              ? `<textarea id="manual-code-editor" class="code-editor pane-scroll" spellcheck="false" aria-label="Editor manual ${esc(tabMeta.filename)}">${esc(code)}</textarea>`
+              : `<div class="code-scroll pane-scroll">
+                  <pre class="code-pre"><code>${lines
+                    .map(
+                      (line, i) =>
+                        `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-txt">${esc(line || ' ')}</span></div>`
+                    )
+                    .join('')}</code></pre>
+                </div>`
+          }
+        </div>
       </div>
 
       ${
@@ -792,9 +925,284 @@
     `;
   }
 
+  function renderShrineBackdrop() {
+    const isCalm = currentPage === 4 || currentPage === 6;
+    const petalSvg =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2C15.8 5.8 19.6 10.6 17.8 16.4C16.6 20.1 13.7 21.4 12 18.6C10.3 21.4 7.4 20.1 6.2 16.4C4.4 10.6 8.2 5.8 12 2.2Z"/></svg>';
+
+    const petals = Array.from({ length: 14 }, (_, idx) => {
+      return `<span class="sakura-petal p${idx + 1}" aria-hidden="true">${petalSvg}</span>`;
+    }).join('');
+
+    const kitsunebi = Array.from({ length: 5 }, (_, idx) => {
+      return `<span class="kitsunebi kb${idx + 1}" aria-hidden="true"></span>`;
+    }).join('');
+
+    return `
+      <div class="shrine-backdrop ${isCalm ? 'calm' : ''}" aria-hidden="true">
+        <!-- Layer 1: Night Sky Gradient & Electro Moon -->
+        <div class="shrine-layer shrine-sky">
+          <div class="shrine-stars"></div>
+          <div class="shrine-moon-wrap">
+            <div class="shrine-moon-halo"></div>
+            <div class="shrine-moon"></div>
+          </div>
+        </div>
+
+        <!-- Layer 2: Misty Mountains & Distant Grand Narukami Shrine Roof on Ridge -->
+        <div class="shrine-layer shrine-mountains-wrap">
+          <svg class="shrine-mountains" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mtFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c1648" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#120920" stop-opacity="0.96" />
+              </linearGradient>
+              <linearGradient id="mtMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#221139" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#10091b" stop-opacity="1" />
+              </linearGradient>
+              <linearGradient id="mistBand" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0" />
+                <stop offset="35%" stop-color="#c084fc" stop-opacity="0.16" />
+                <stop offset="70%" stop-color="#f472b6" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Far Mt. Yougou ridge -->
+            <path d="M-20 420 Q180 265 360 315 T740 250 Q940 210 1120 285 T1460 295 L1460 520 L-20 520 Z" fill="url(#mtFar)" />
+
+            <!-- Grand Narukami Shrine main hall roof perched on the ridge -->
+            <g class="shrine-ridge-hall" transform="translate(656, 178)">
+              <!-- Warm lantern glow behind shrine eaves -->
+              <ellipse cx="78" cy="54" rx="54" ry="20" fill="#f5c36c" opacity="0.14" />
+              <!-- Upper irimoya roof with upturned eaves -->
+              <path d="M12 36 C44 26 112 26 144 36 L154 44 C114 38 42 38 2 44 Z" fill="#180d29" stroke="#f5c36c" stroke-opacity="0.28" stroke-width="1" />
+              <path d="M26 32 L54 14 L102 14 L130 32 Z" fill="#1f1134" />
+              <!-- Golden ridge & chigi finials -->
+              <rect x="50" y="11" width="56" height="4" rx="2" fill="#f5c36c" opacity="0.6" />
+              <path d="M46 4 L55 15 M110 4 L101 15" stroke="#f5c36c" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+              <!-- Lower veranda roof -->
+              <path d="M0 54 C42 46 114 46 156 54 L164 60 C118 55 38 55 -8 60 Z" fill="#150b24" />
+              <!-- Pillars & warm sanctuary light -->
+              <rect x="30" y="42" width="96" height="28" fill="#12081f" />
+              <rect x="68" y="47" width="20" height="14" rx="2" fill="#f5c36c" opacity="0.65" />
+              <rect x="44" y="49" width="12" height="10" rx="1.5" fill="#f5c36c" opacity="0.38" />
+              <rect x="100" y="49" width="12" height="10" rx="1.5" fill="#f5c36c" opacity="0.38" />
+            </g>
+
+            <!-- Drifting mountain mist -->
+            <ellipse cx="460" cy="340" rx="420" ry="42" fill="url(#mistBand)" />
+            <ellipse cx="1040" cy="365" rx="380" ry="38" fill="url(#mistBand)" />
+
+            <!-- Midground dark ridge -->
+            <path d="M-20 465 Q230 345 480 398 T990 362 Q1220 340 1460 405 L1460 520 L-20 520 Z" fill="url(#mtMid)" />
+          </svg>
+        </div>
+
+        <!-- Layer 3: Foreground Shrine Ground — Large Vermilion Torii, 2 Stone Lanterns, Kitsune Statue -->
+        <div class="shrine-layer shrine-architecture-wrap">
+          <svg class="shrine-architecture" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="toriiRed" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e11d48" />
+                <stop offset="55%" stop-color="#be123c" />
+                <stop offset="100%" stop-color="#6d0e28" />
+              </linearGradient>
+              <linearGradient id="toriiDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1c112b" />
+                <stop offset="100%" stop-color="#0d0717" />
+              </linearGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.92" />
+                <stop offset="40%" stop-color="#f5c36c" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#f5c36c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Large Vermilion Torii (Left-Center Anchor) -->
+            <g class="shrine-torii-main" transform="translate(88, 128)">
+              <!-- Slightly inward-leaning pillars (hashira) -->
+              <polygon points="122,92 146,92 128,394 100,394" fill="url(#toriiRed)" />
+              <polygon points="354,92 378,92 400,394 372,394" fill="url(#toriiRed)" />
+              <!-- Stone base collars (nemaki) -->
+              <polygon points="94,358 134,358 138,396 90,396" fill="url(#toriiDark)" />
+              <polygon points="366,358 406,358 410,396 362,396" fill="url(#toriiDark)" />
+
+              <!-- Nuki (lower tie beam extending past pillars) -->
+              <rect x="64" y="138" width="372" height="22" rx="3" fill="url(#toriiRed)" />
+              <!-- Kusabi (dark wedge blocks on nuki) -->
+              <rect x="112" y="135" width="34" height="28" rx="2" fill="#231230" />
+              <rect x="354" y="135" width="34" height="28" rx="2" fill="#231230" />
+
+              <!-- Gakuzuka (center tablet between shimaki and nuki) -->
+              <rect x="234" y="96" width="32" height="48" rx="3" fill="#1b0e29" stroke="#f5c36c" stroke-width="1.5" stroke-opacity="0.65" />
+              <line x1="250" y1="106" x2="250" y2="134" stroke="#f5c36c" stroke-width="1.5" stroke-opacity="0.55" />
+
+              <!-- Shimaki (curved secondary lintel) -->
+              <path d="M30 84 Q250 110 470 84 L462 104 Q250 126 38 104 Z" fill="url(#toriiRed)" />
+
+              <!-- Kasagi (curved dark roof cap with upturned tips) -->
+              <path d="M8 62 C90 90 410 90 492 62 L478 86 C398 108 102 108 22 86 Z" fill="#180d27" />
+              <path d="M14 66 C94 92 406 92 486 66" stroke="#f5c36c" stroke-width="1.5" stroke-opacity="0.35" />
+            </g>
+
+            <!-- Stone Lantern 1 (Left of Torii) -->
+            <g class="shrine-lantern" transform="translate(80, 356)">
+              <circle cx="28" cy="48" r="46" fill="url(#lanternGlow)" />
+              <path d="M4 34 L28 18 L52 34 Z" fill="#221435" />
+              <rect x="16" y="34" width="24" height="24" rx="2" fill="#1b102b" />
+              <rect x="21" y="39" width="14" height="14" rx="2" fill="#f5c36c" opacity="0.9" />
+              <rect x="12" y="58" width="32" height="8" rx="2" fill="#221435" />
+              <rect x="21" y="66" width="14" height="72" fill="#1a0f2a" />
+              <path d="M10 138 L46 138 L52 164 L4 164 Z" fill="#140b21" />
+            </g>
+
+            <!-- Stone Lantern 2 (Right of Torii) -->
+            <g class="shrine-lantern" transform="translate(564, 368)">
+              <circle cx="26" cy="44" r="44" fill="url(#lanternGlow)" />
+              <path d="M4 32 L26 16 L48 32 Z" fill="#221435" />
+              <rect x="15" y="32" width="22" height="22" rx="2" fill="#1b102b" />
+              <rect x="20" y="37" width="12" height="12" rx="2" fill="#f5c36c" opacity="0.88" />
+              <rect x="11" y="54" width="30" height="7" rx="2" fill="#221435" />
+              <rect x="19" y="61" width="14" height="68" fill="#1a0f2a" />
+              <path d="M9 129 L43 129 L48 152 L4 152 Z" fill="#140b21" />
+            </g>
+
+            <!-- Guardian Kitsune Fox Statue (Right Foreground Pedestal) -->
+            <g class="shrine-kitsune" transform="translate(1158, 336)">
+              <!-- Soft electro aura around statue -->
+              <ellipse cx="64" cy="96" rx="72" ry="62" fill="#a855f7" opacity="0.08" />
+              <!-- Stone pedestal -->
+              <path d="M12 152 L116 152 L126 184 L2 184 Z" fill="#170d27" />
+              <rect x="20" y="138" width="88" height="16" rx="3" fill="#211336" />
+              <!-- Sweeping fox tail -->
+              <path d="M78 138 C118 132 132 94 114 58 C105 42 94 46 95 62 C96 82 88 104 72 118 Z" fill="#231438" />
+              <!-- Seated kitsune body -->
+              <path d="M36 138 C36 106 42 84 54 70 L78 72 C86 92 86 116 82 138 Z" fill="#1f1232" />
+              <!-- Kitsune head & snout -->
+              <path d="M44 64 C42 48 56 38 72 44 C82 48 84 60 76 68 L48 70 L32 62 Z" fill="#24153a" />
+              <!-- Pointed fox ears -->
+              <polygon points="52,44 58,18 68,42" fill="#24153a" />
+              <polygon points="66,44 78,20 80,48" fill="#1c102e" />
+              <!-- Glowing electro eye -->
+              <circle cx="54" cy="56" r="2.2" fill="#d8b4fe" opacity="0.9" />
+              <!-- Vermilion sacred bib (yodarekake) -->
+              <path d="M46 72 Q62 96 76 74 Z" fill="#e11d48" opacity="0.72" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 4: Sacred Sakura Branch & Organic Glowing Blossoms (Top-Right Corner) -->
+        <div class="shrine-layer shrine-sakura-corner">
+          <svg class="shrine-sakura-svg" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="sakuraGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f472b6" stop-opacity="0.42" />
+                <stop offset="55%" stop-color="#a855f7" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#10091b" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="blossomPink" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbcfe8" />
+                <stop offset="55%" stop-color="#f472b6" />
+                <stop offset="100%" stop-color="#be185d" />
+              </linearGradient>
+              <linearGradient id="blossomDeep" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f472b6" />
+                <stop offset="100%" stop-color="#831843" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft luminous pink canopy halo -->
+            <circle cx="420" cy="110" r="210" fill="url(#sakuraGlow)" />
+            <circle cx="270" cy="145" r="140" fill="url(#sakuraGlow)" />
+
+            <!-- Thick gnarled Sacred Sakura branches entering from top-right -->
+            <path d="M568 18 C488 52 414 78 336 116 C276 146 218 164 148 166" stroke="#241230" stroke-width="22" stroke-linecap="round" />
+            <path d="M568 18 C488 52 414 78 336 116 C276 146 218 164 148 166" stroke="#3b1d4c" stroke-width="8" stroke-linecap="round" opacity="0.55" />
+            <path d="M446 72 C414 128 386 178 324 226 C294 248 264 260 232 268" stroke="#241230" stroke-width="13" stroke-linecap="round" />
+            <path d="M352 108 C312 84 266 64 214 54" stroke="#241230" stroke-width="10" stroke-linecap="round" />
+            <path d="M492 52 C486 122 470 184 440 248" stroke="#241230" stroke-width="11" stroke-linecap="round" />
+
+            <!-- Organic layered blossom clusters (deep layer) -->
+            <g fill="url(#blossomDeep)" opacity="0.62">
+              <path d="M380 42 C412 16 462 20 486 52 C516 58 532 96 510 126 C496 156 446 164 416 142 C382 146 352 116 360 82 C356 62 366 48 380 42 Z" />
+              <path d="M210 38 C238 18 282 28 296 60 C324 72 326 112 296 130 C272 152 226 146 206 118 C178 112 174 72 198 54 C200 46 204 41 210 38 Z" />
+              <path d="M116 134 C142 114 184 122 196 150 C220 162 218 198 190 212 C164 228 124 216 114 188 C94 176 96 146 116 134 Z" />
+              <path d="M258 194 C290 176 334 188 346 220 C368 238 358 278 326 286 C296 302 254 286 248 254 C228 238 234 206 258 194 Z" />
+              <path d="M402 186 C432 168 474 178 486 210 C508 228 498 268 468 278 C438 292 400 274 394 244 C376 228 382 198 402 186 Z" />
+            </g>
+
+            <!-- Organic layered blossom clusters (bright glowing pink layer) -->
+            <g fill="url(#blossomPink)" opacity="0.78">
+              <path d="M406 58 C432 38 472 44 486 72 C510 82 512 114 488 130 C468 148 426 144 410 120 C388 112 388 78 406 58 Z" />
+              <path d="M242 64 C264 48 298 54 308 78 C328 88 324 118 302 128 C282 142 248 134 238 112 C218 102 222 76 242 64 Z" />
+              <path d="M142 152 C162 138 192 146 200 168 C216 178 212 204 190 212 C170 222 142 212 136 190 C122 180 126 160 142 152 Z" />
+              <path d="M286 216 C308 202 340 212 346 236 C362 248 354 276 330 282 C308 292 278 278 274 256 C260 244 268 224 286 216 Z" />
+              <path d="M428 208 C450 194 478 204 486 226 C500 238 492 264 470 270 C448 278 422 266 418 244 C406 234 412 216 428 208 Z" />
+            </g>
+
+            <!-- Delicate bright blossom highlights -->
+            <g fill="#fce7f3" opacity="0.82">
+              <circle cx="442" cy="84" r="5" />
+              <circle cx="468" cy="104" r="3.5" />
+              <circle cx="276" cy="88" r="4.5" />
+              <circle cx="174" cy="176" r="4" />
+              <circle cx="318" cy="244" r="4.5" />
+              <circle cx="456" cy="236" r="3.8" />
+              <circle cx="386" cy="148" r="3.2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 5: Floating Electro Kitsune-bi Orbs (5) -->
+        <div class="kitsunebi-field">${kitsunebi}</div>
+
+        <!-- Layer 6: Falling Sakura Petals (14 true notched petals; reduced to 4 in .calm) -->
+        <div class="sakura-field">${petals}</div>
+      </div>
+    `;
+  }
+
+  let dialogRafId = null;
+
+  function runYaeTypewriter(shouldAnimate) {
+    if (dialogRafId) {
+      cancelAnimationFrame(dialogRafId);
+      dialogRafId = null;
+    }
+    const el = document.querySelector('.yae-story-text[data-full-text]');
+    if (!el) return;
+    const fullText = el.getAttribute('data-full-text') || '';
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!shouldAnimate || reduceMotion || !fullText) {
+      el.textContent = fullText;
+      return;
+    }
+
+    const duration = 540;
+    const start = performance.now();
+    el.textContent = '';
+
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const count = Math.max(1, Math.floor(progress * fullText.length));
+      el.textContent = fullText.slice(0, count);
+      if (progress < 1) {
+        dialogRafId = requestAnimationFrame(tick);
+      } else {
+        el.textContent = fullText;
+        dialogRafId = null;
+      }
+    }
+
+    dialogRafId = requestAnimationFrame(tick);
+  }
+
   function renderApp() {
     const leftScroll = document.getElementById('left-config-panel')?.scrollTop || 0;
     const rightScroll = document.getElementById('right-output-panel')?.scrollTop || 0;
+    const shouldAnimateDialog = animatePage || !document.body.dataset.yaeMounted;
 
     const root = document.getElementById('app');
     let pageHtml = '';
@@ -807,18 +1215,24 @@
     animateTab = false;
 
     root.innerHTML = `
+      ${renderShrineBackdrop()}
       <div class="app-shell">
         ${renderHeader()}
         <main class="stage-main">
           <div class="container">${pageHtml}</div>
         </main>
         <footer class="footer">
-          <div class="container">
-            100% Static Client-Side · Zero npm dependencies · Powered by shared-library
+          <div class="container footer-inner">
+            <span>100% Static Client-Side · Zero Dependencies</span>
+            <span class="footer-dot" aria-hidden="true">✦</span>
+            <span>Fan-made, non-commercial. Not affiliated with or endorsed by HoYoverse.</span>
           </div>
         </footer>
       </div>
     `;
+
+    document.body.dataset.yaeMounted = '1';
+    runYaeTypewriter(shouldAnimateDialog);
 
     const leftEl = document.getElementById('left-config-panel');
     const rightEl = document.getElementById('right-output-panel');

@@ -1,51 +1,93 @@
 :root {
-  --clay-bg: #0c101d;
-  --clay-card: #182034;
-  --clay-surface-2: #1f2942;
-  --clay-inset: #101626;
-  --clay-border: #2c3858;
-  --clay-border-active: #6366f1;
-  --clay-text: #f1f5f9;
-  --clay-text-muted: #94a3b8;
-  --clay-primary: #6366f1;
-  --clay-primary-strong: #4f46e5;
-  --clay-mint-bg: rgba(16, 185, 129, 0.16);
-  --clay-mint-border: rgba(52, 211, 153, 0.4);
-  --clay-mint-text: #6ee7b7;
-  --clay-peach-bg: rgba(249, 115, 22, 0.16);
-  --clay-peach-border: rgba(251, 146, 60, 0.4);
-  --clay-peach-text: #fdba74;
-  --clay-blue-bg: rgba(59, 130, 246, 0.16);
-  --clay-blue-border: rgba(96, 165, 250, 0.4);
-  --clay-blue-text: #93c5fd;
-  --clay-lilac-bg: rgba(139, 92, 246, 0.18);
-  --clay-lilac-border: rgba(167, 139, 250, 0.42);
-  --clay-lilac-text: #c4b5fd;
-  --clay-danger-bg: rgba(239, 68, 68, 0.16);
-  --clay-danger-border: rgba(248, 113, 113, 0.45);
-  --clay-danger-text: #fca5a5;
+  /* Grand Narukami Shrine Night Palette */
+  --shrine-bg: #10091b;
+  --shrine-bg-deep: #0a0512;
+  --shrine-surface: #180f28;
+  --shrine-surface-2: #221638;
+  --shrine-surface-hover: #2a1c45;
+  --shrine-inset: #0d0717;
+  --shrine-code-bg: #0b0612;
+  --shrine-code-bar: #150d24;
 
-  --clay-shadow:
-    0 18px 36px -12px rgba(0, 0, 0, 0.65),
-    0 6px 14px -4px rgba(0, 0, 0, 0.4),
-    inset 0 -7px 14px rgba(6, 9, 18, 0.68),
-    inset 0 3px 6px rgba(148, 163, 184, 0.14);
-  --clay-shadow-sm:
-    0 10px 20px -8px rgba(0, 0, 0, 0.55),
-    0 3px 8px -2px rgba(0, 0, 0, 0.32),
-    inset 0 -4px 8px rgba(6, 9, 18, 0.6),
-    inset 0 2px 5px rgba(148, 163, 184, 0.13);
-  --clay-shadow-active:
-    0 6px 14px -4px rgba(79, 70, 229, 0.35),
-    inset 0 4px 10px rgba(7, 10, 20, 0.68),
-    inset 0 -2px 6px rgba(129, 140, 248, 0.18);
-  --clay-btn-primary:
-    0 12px 26px -6px rgba(99, 102, 241, 0.45),
-    inset 0 -4px 8px rgba(30, 27, 75, 0.45),
-    inset 0 3px 6px rgba(199, 210, 254, 0.38);
+  /* Core Theme Accents */
+  --shrine-sakura: #f472b6;
+  --shrine-sakura-soft: #f9a8d4;
+  --shrine-sakura-bg: rgba(244, 114, 182, 0.14);
+  --shrine-sakura-border: rgba(244, 114, 182, 0.36);
 
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shrine-electro: #a855f7;
+  --shrine-electro-soft: #d8b4fe;
+  --shrine-electro-bg: rgba(168, 85, 247, 0.16);
+  --shrine-electro-border: rgba(168, 85, 247, 0.42);
+
+  --shrine-gold: #f5c36c;
+  --shrine-gold-bg: rgba(245, 195, 108, 0.14);
+  --shrine-gold-border: rgba(245, 195, 108, 0.38);
+
+  --shrine-vermilion: #e11d48;
+  --shrine-vermilion-deep: #be123c;
+  --shrine-vermilion-bg: rgba(225, 29, 72, 0.16);
+  --shrine-vermilion-border: rgba(251, 113, 133, 0.44);
+  --shrine-vermilion-soft: #fda4af;
+
+  --shrine-washi: #f4ead5;
+  --shrine-text: #efe5d4;
+  --shrine-text-muted: #b8a9c9;
+  --shrine-text-subtle: #9d8db2;
+
+  --shrine-mint-bg: rgba(52, 211, 153, 0.14);
+  --shrine-mint-border: rgba(52, 211, 153, 0.38);
+  --shrine-mint-text: #6ee7b7;
+
+  /* Borders & Hairlines */
+  --shrine-border: rgba(244, 234, 213, 0.12);
+  --shrine-border-strong: rgba(244, 234, 213, 0.22);
+  --shrine-border-input: rgba(184, 169, 201, 0.34);
+
+  /* Layered Elevation Shadows */
+  --shrine-shadow-sm:
+    0 4px 14px -4px rgba(5, 2, 12, 0.55),
+    0 1px 0 0 rgba(244, 234, 213, 0.05) inset;
+  --shrine-shadow:
+    0 18px 40px -14px rgba(4, 1, 10, 0.72),
+    0 4px 12px -4px rgba(10, 5, 18, 0.5),
+    0 1px 0 0 rgba(244, 234, 213, 0.07) inset;
+  --shrine-shadow-active:
+    0 8px 24px -8px rgba(168, 85, 247, 0.38),
+    0 0 0 1px rgba(168, 85, 247, 0.28);
+  --shrine-shadow-cta:
+    0 10px 26px -6px rgba(225, 29, 72, 0.48),
+    0 2px 6px -2px rgba(245, 195, 108, 0.18),
+    0 1px 0 0 rgba(255, 244, 230, 0.22) inset;
+
+  /* Compatibility aliases for unmigrated page classes during staged redesign */
+  --clay-bg: var(--shrine-bg);
+  --clay-card: var(--shrine-surface);
+  --clay-surface-2: var(--shrine-surface-2);
+  --clay-inset: var(--shrine-inset);
+  --clay-border: var(--shrine-border);
+  --clay-text: var(--shrine-text);
+  --clay-text-muted: var(--shrine-text-muted);
+  --clay-primary: var(--shrine-electro);
+  --clay-lilac-bg: var(--shrine-electro-bg);
+  --clay-lilac-border: var(--shrine-electro-border);
+  --clay-lilac-text: var(--shrine-electro-soft);
+  --clay-mint-bg: var(--shrine-mint-bg);
+  --clay-mint-border: var(--shrine-mint-border);
+  --clay-mint-text: var(--shrine-mint-text);
+  --clay-peach-bg: var(--shrine-gold-bg);
+  --clay-peach-border: var(--shrine-gold-border);
+  --clay-peach-text: var(--shrine-gold);
+  --clay-blue-bg: var(--shrine-sakura-bg);
+  --clay-blue-border: var(--shrine-sakura-border);
+  --clay-blue-text: var(--shrine-sakura-soft);
+  --clay-danger-bg: var(--shrine-vermilion-bg);
+  --clay-danger-border: var(--shrine-vermilion-border);
+  --clay-danger-text: var(--shrine-vermilion-soft);
+
+  /* Motion & Typography */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --font-serif: 'Shippori Mincho', Georgia, 'Times New Roman', serif;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -58,21 +100,27 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.16), transparent 36%),
-    radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.11), transparent 36%),
-    radial-gradient(circle at 50% 92%, rgba(139, 92, 246, 0.14), transparent 44%),
-    var(--clay-bg);
-  color: var(--clay-text);
+  background-color: var(--shrine-bg);
+  color: var(--shrine-text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--shrine-washi);
 }
 
 code,
@@ -88,10 +136,11 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 2px solid #a5b4fc;
+  outline: 2px solid var(--shrine-gold);
   outline-offset: 3px;
 }
 
@@ -107,72 +156,348 @@ textarea {
   border: 0;
 }
 
-/* Dramatic Box-Opening & Split Animations */
-@keyframes boxOpenReveal {
+/* =========================================================
+   Grand Narukami Shrine Layered Night Backdrop
+   (CSS-only subtle parallax drift, pointer-events: none)
+   ========================================================= */
+.shrine-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 72% 10%, rgba(168, 85, 247, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 50% at 18% 18%, rgba(225, 29, 72, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #160a29 0%, #10091b 52%, #090512 100%);
+  transition: opacity 320ms var(--ease-out);
+}
+
+.shrine-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-out);
+}
+
+/* Layer 1: Stars & Electro Moon */
+.shrine-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 16%, rgba(244, 234, 213, 0.85), transparent),
+    radial-gradient(1px 1px at 26% 10%, rgba(216, 180, 254, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 42% 20%, rgba(244, 234, 213, 0.7), transparent),
+    radial-gradient(1px 1px at 56% 12%, rgba(249, 168, 212, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 67% 24%, rgba(244, 234, 213, 0.75), transparent),
+    radial-gradient(1px 1px at 84% 18%, rgba(216, 180, 254, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 9% 34%, rgba(244, 234, 213, 0.55), transparent),
+    radial-gradient(1px 1px at 49% 32%, rgba(245, 195, 108, 0.65), transparent);
+}
+
+.shrine-moon-wrap {
+  position: absolute;
+  top: clamp(36px, 7vh, 88px);
+  left: clamp(10%, 16vw, 22%);
+  width: 112px;
+  height: 112px;
+  animation: parallaxSlow 28s ease-in-out infinite alternate;
+}
+
+.shrine-moon-halo {
+  position: absolute;
+  inset: -78px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.34) 0%,
+    rgba(244, 114, 182, 0.14) 42%,
+    transparent 72%
+  );
+}
+
+.shrine-moon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 36% 34%, #fff8eb 0%, #f4ead5 48%, #d8b4fe 100%);
+  box-shadow:
+    0 0 36px rgba(168, 85, 247, 0.55),
+    0 0 80px rgba(168, 85, 247, 0.25);
+  opacity: 0.86;
+}
+
+/* Layer 2: Misty Mountains & Distant Shrine Roof */
+.shrine-mountains-wrap {
+  display: flex;
+  align-items: flex-end;
+  opacity: 0.92;
+  animation: parallaxMid 34s ease-in-out infinite alternate;
+}
+
+.shrine-mountains {
+  width: 104%;
+  margin-left: -2%;
+  height: min(56vh, 480px);
+  display: block;
+}
+
+/* Layer 3: Foreground Torii, Stone Lanterns, Kitsune Statue */
+.shrine-architecture-wrap {
+  display: flex;
+  align-items: flex-end;
+  opacity: 0.82;
+}
+
+.shrine-architecture {
+  width: 100%;
+  height: min(54vh, 470px);
+  display: block;
+}
+
+/* Layer 4: Sacred Sakura Branch & Canopy (Top-Right) */
+.shrine-sakura-corner {
+  inset: auto;
+  top: -12px;
+  right: -18px;
+  width: min(540px, 78vw);
+  height: auto;
+  opacity: 0.9;
+  transform-origin: top right;
+  animation: sakuraBranchSway 14s ease-in-out infinite alternate;
+}
+
+.shrine-sakura-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Layer 5: Kitsune-bi Electro Spirit Orbs (5) */
+.kitsunebi-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.kitsunebi {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #f5e8ff 0%, var(--shrine-electro) 58%, transparent 100%);
+  box-shadow:
+    0 0 14px 4px rgba(168, 85, 247, 0.65),
+    0 0 28px 8px rgba(244, 114, 182, 0.28);
+  opacity: 0.68;
+  animation: kitsunebiFloat var(--kdur, 9s) ease-in-out var(--kdelay, 0s) infinite alternate;
+}
+
+.kitsunebi.kb1 { left: 12%; bottom: 26%; --kdur: 8.5s; --kdelay: -1s; --kx: 16px; --ky: -26px; }
+.kitsunebi.kb2 { left: 29%; bottom: 38%; --kdur: 11s;  --kdelay: -4s; --kx: -18px; --ky: -22px; width: 8px; height: 8px; }
+.kitsunebi.kb3 { left: 74%; bottom: 30%; --kdur: 9.5s; --kdelay: -2s; --kx: 14px; --ky: -30px; width: 11px; height: 11px; }
+.kitsunebi.kb4 { left: 86%; bottom: 44%; --kdur: 12s;  --kdelay: -6s; --kx: -14px; --ky: -24px; width: 9px; height: 9px; }
+.kitsunebi.kb5 { left: 54%; top: 24%;    --kdur: 10s;  --kdelay: -3s; --kx: 12px; --ky: -18px; width: 7px; height: 7px; }
+
+/* Layer 6: Falling Sakura Petals (14 notched SVG petals) */
+.sakura-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -32px;
+  width: var(--psize, 14px);
+  height: var(--psize, 14px);
+  color: var(--shrine-sakura-soft);
+  opacity: 0;
+  animation: sakuraFall var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+
+.sakura-petal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sakura-petal.p1  { left: 8%;   --psize: 15px; --dur: 16s; --delay: -2s;  --drift: -110px; --rot: 240deg; color: #fbcfe8; }
+.sakura-petal.p2  { left: 22%;  --psize: 11px; --dur: 21s; --delay: -8s;  --drift: -145px; --rot: 310deg; color: #f472b6; }
+.sakura-petal.p3  { left: 38%;  --psize: 16px; --dur: 18s; --delay: -5s;  --drift: -120px; --rot: 270deg; color: #f9a8d4; }
+.sakura-petal.p4  { left: 62%;  --psize: 13px; --dur: 22s; --delay: -13s; --drift: -160px; --rot: 330deg; color: #fbcfe8; }
+.sakura-petal.p5  { left: 78%;  --psize: 17px; --dur: 15s; --delay: -1s;  --drift: -180px; --rot: 220deg; color: #f472b6; }
+.sakura-petal.p6  { left: 90%;  --psize: 12px; --dur: 19s; --delay: -6s;  --drift: -190px; --rot: 295deg; color: #f9a8d4; }
+.sakura-petal.p7  { left: 15%;  --psize: 10px; --dur: 24s; --delay: -16s; --drift: -95px;  --rot: 350deg; color: #f9a8d4; }
+.sakura-petal.p8  { left: 48%;  --psize: 14px; --dur: 20s; --delay: -11s; --drift: -135px; --rot: 255deg; color: #fbcfe8; }
+.sakura-petal.p9  { left: 71%;  --psize: 11px; --dur: 17s; --delay: -9s;  --drift: -170px; --rot: 300deg; color: #f472b6; }
+.sakura-petal.p10 { left: 84%;  --psize: 15px; --dur: 23s; --delay: -15s; --drift: -200px; --rot: 265deg; color: #fbcfe8; }
+.sakura-petal.p11 { left: 95%;  --psize: 13px; --dur: 16.5s; --delay: -4s; --drift: -210px; --rot: 280deg; color: #f9a8d4; }
+.sakura-petal.p12 { left: 30%;  --psize: 12px; --dur: 25s; --delay: -19s; --drift: -125px; --rot: 320deg; color: #f472b6; }
+.sakura-petal.p13 { left: 56%;  --psize: 10px; --dur: 19.5s; --delay: -7s; --drift: -150px; --rot: 235deg; color: #fbcfe8; }
+.sakura-petal.p14 { left: 88%;  --psize: 16px; --dur: 20.5s; --delay: -12s; --drift: -185px; --rot: 340deg; color: #f472b6; }
+
+/* Calm Mode (currentPage === 6): reduce petals to 4 & dim background */
+.shrine-backdrop.calm .shrine-sky {
+  opacity: 0.55;
+}
+
+.shrine-backdrop.calm .shrine-mountains-wrap {
+  opacity: 0.48;
+}
+
+.shrine-backdrop.calm .shrine-architecture-wrap {
+  opacity: 0.34;
+}
+
+.shrine-backdrop.calm .shrine-sakura-corner {
+  opacity: 0.42;
+}
+
+.shrine-backdrop.calm .kitsunebi-field {
+  opacity: 0.3;
+}
+
+.shrine-backdrop.calm .sakura-petal:nth-child(n + 5) {
+  display: none;
+}
+
+/* Transform & Opacity ONLY Keyframes */
+@keyframes parallaxSlow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(14px, 8px, 0);
+  }
+}
+
+@keyframes parallaxMid {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-12px, 0, 0);
+  }
+}
+
+@keyframes sakuraBranchSway {
+  from {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate(-1.4deg) translate3d(-4px, 3px, 0);
+  }
+}
+
+@keyframes kitsunebiFloat {
   0% {
-    opacity: 0;
-    clip-path: inset(8% 49% 8% 49% round 28px);
-    transform: scale(0.95);
+    opacity: 0.38;
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+  50% {
+    opacity: 0.82;
   }
   100% {
+    opacity: 0.48;
+    transform: translate3d(var(--kx, 14px), var(--ky, -24px), 0) scale(1.12);
+  }
+}
+
+@keyframes sakuraFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.62;
+  }
+  84% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, -140px), 106vh, 0) rotate(var(--rot, 280deg));
+  }
+}
+
+/* Entrance Animations — transform & opacity only */
+@keyframes shrineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
     opacity: 1;
-    clip-path: inset(0% 0% 0% 0% round 28px);
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes splitOpenLeft {
-  0% {
+  from {
     opacity: 0;
-    transform: translateX(-34px) scale(0.97);
+    transform: translateX(-16px);
   }
-  100% {
+  to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
 @keyframes splitOpenRight {
-  0% {
+  from {
     opacity: 0;
-    transform: translateX(34px) scale(0.97);
+    transform: translateX(16px);
   }
-  100% {
+  to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
-@keyframes tabUnfold {
-  0% {
+@keyframes tabFadeIn {
+  from {
     opacity: 0;
-    clip-path: inset(0 0 18% 0 round 16px);
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
-  100% {
+  to {
     opacity: 1;
-    clip-path: inset(0 0 0 0 round 16px);
     transform: translateY(0);
   }
 }
 
 .anim-box-open {
-  animation: boxOpenReveal 440ms var(--ease-out) both;
+  animation: shrineReveal 300ms var(--ease-out) both;
 }
 
 .anim-split-left {
-  animation: splitOpenLeft 420ms var(--ease-out) both;
+  animation: splitOpenLeft 300ms var(--ease-out) both;
 }
 
 .anim-split-right {
-  animation: splitOpenRight 420ms var(--ease-out) both;
+  animation: splitOpenRight 300ms var(--ease-out) both;
 }
 
 .anim-tab-pop {
-  animation: tabUnfold 240ms var(--ease-out) both;
+  animation: tabFadeIn 180ms var(--ease-out) both;
+}
+
+/* =========================================================
+   App Shell, Header & Footer
+   ========================================================= */
+#app {
+  position: relative;
+  z-index: 1;
 }
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -182,12 +507,18 @@ textarea {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 18px;
 }
 
-/* Header */
 .topbar {
-  padding: 16px 0 8px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 0;
+  background: rgba(16, 9, 27, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--shrine-border);
 }
 
 .topbar-inner {
@@ -195,46 +526,68 @@ textarea {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 20px;
-  border-radius: 22px;
-  border: 3px solid var(--clay-border);
-  background: var(--clay-card);
-  box-shadow: var(--clay-shadow-sm);
+  gap: 12px 20px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--clay-lilac-bg);
-  border: 2px solid var(--clay-lilac-border);
-  box-shadow: var(--clay-shadow-sm);
-  color: var(--clay-lilac-text);
+  background: linear-gradient(145deg, rgba(225, 29, 72, 0.24), rgba(168, 85, 247, 0.18));
+  border: 1px solid var(--shrine-vermilion-border);
+  box-shadow: 0 0 18px -4px rgba(225, 29, 72, 0.35);
+  color: var(--shrine-gold);
   flex-shrink: 0;
 }
 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .brand-name {
-  font-family: var(--font-mono);
-  font-size: 0.94rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--clay-text);
-  display: block;
+  letter-spacing: 0.01em;
+  color: var(--shrine-washi);
+  line-height: 1.25;
 }
 
 .brand-sub {
+  font-family: var(--font-sans);
   font-size: 0.74rem;
-  color: var(--clay-text-muted);
-  display: block;
+  color: var(--shrine-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+
+.topbar-back-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  border-color: var(--shrine-gold-border);
+  background: rgba(34, 22, 56, 0.9);
+  color: var(--shrine-washi);
 }
 
 .progress-box {
@@ -244,35 +597,291 @@ textarea {
 }
 
 .progress-label {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--clay-text-muted);
+  color: var(--shrine-gold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.progress-track {
-  width: 112px;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--clay-inset);
-  border: 2px solid var(--clay-border);
-  overflow: hidden;
+/* 6 Mini Torii Progress Indicator */
+.progress-torii-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.progress-fill {
+.torii-step {
+  width: 24px;
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(244, 234, 213, 0.24);
+  transition: transform 200ms var(--ease-out), color 200ms ease, opacity 200ms ease;
+}
+
+.torii-step svg {
+  width: 100%;
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #818cf8, #6366f1);
-  transition: width 320ms var(--ease-out);
+  display: block;
 }
 
-/* Main Stage */
+.torii-step.done {
+  color: var(--shrine-vermilion);
+  filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.55));
+}
+
+.torii-step.current {
+  color: var(--shrine-gold);
+  transform: scale(1.16);
+  filter: drop-shadow(0 0 8px rgba(245, 195, 108, 0.78));
+}
+
+.torii-step.upcoming {
+  color: rgba(244, 234, 213, 0.24);
+  opacity: 0.7;
+}
+
+/* Hanging Shide Paper Streamers under Header */
+.shide-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 26px;
+  display: flex;
+  justify-content: space-around;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 36px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.shide-paper {
+  width: 13px;
+  height: 24px;
+  color: rgba(244, 234, 213, 0.72);
+  transform-origin: top center;
+  filter: drop-shadow(0 3px 6px rgba(8, 3, 16, 0.55));
+  animation: shideSway var(--sdur, 6.2s) ease-in-out var(--sdelay, 0s) infinite alternate;
+}
+
+.shide-paper svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.shide-paper.s1 { --sdur: 5.8s; --sdelay: -0.5s; }
+.shide-paper.s2 { --sdur: 6.6s; --sdelay: -2.1s; }
+.shide-paper.s3 { --sdur: 5.4s; --sdelay: -1.4s; }
+.shide-paper.s4 { --sdur: 7.0s; --sdelay: -3.0s; }
+.shide-paper.s5 { --sdur: 6.1s; --sdelay: -1.8s; }
+.shide-paper.s6 { --sdur: 6.8s; --sdelay: -0.9s; }
+.shide-paper.s7 { --sdur: 5.6s; --sdelay: -2.6s; }
+
+@keyframes shideSway {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+/* =========================================================
+   Yae Miko Transparent Avatar & Washi Scroll Speech Bubble
+   ========================================================= */
+.yae-story-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 780px;
+  margin: 24px auto 26px;
+  text-align: left;
+}
+
+.yae-avatar {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  width: 124px;
+  height: 124px;
+  margin-bottom: -18px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+  animation: yaeFloat 4.8s ease-in-out infinite alternate;
+}
+
+.yae-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  filter: drop-shadow(0 12px 18px rgba(8, 3, 18, 0.72));
+}
+
+.yae-avatar img.yae-jpg-fallback {
+  object-fit: cover;
+  border-radius: 999px;
+  border: 2px solid rgba(245, 195, 108, 0.72);
+}
+
+@keyframes yaeFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.yae-story-box {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  padding: 24px 22px 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, #f8f0df 0%, var(--shrine-washi) 65%, #eadbbd 100%);
+  border: 1px solid rgba(245, 195, 108, 0.72);
+  box-shadow:
+    0 16px 34px -12px rgba(6, 2, 14, 0.78),
+    0 0 0 3px rgba(225, 29, 72, 0.14),
+    inset 0 0 0 1px rgba(139, 92, 46, 0.22);
+  color: #1c102b;
+}
+
+/* Washi Scroll Rod Accents on Top/Bottom or Left/Right */
+.yae-story-box::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 11px;
+  border: 1px solid rgba(190, 18, 60, 0.2);
+  pointer-events: none;
+}
+
+/* Speech Bubble Tail pointing up to Yae on mobile */
+.yae-story-box::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #f7eedc;
+  border-top: 1px solid rgba(245, 195, 108, 0.72);
+  border-left: 1px solid rgba(245, 195, 108, 0.72);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.yae-speaker-plate {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f5c36c 0%, #e5a944 100%);
+  border: 1px solid rgba(120, 66, 12, 0.35);
+  box-shadow: 0 3px 8px -2px rgba(26, 14, 43, 0.28);
+  color: #1a0e29;
+}
+
+.yae-speaker-name {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.yae-speaker-role {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #3f2214;
+}
+
+.yae-story-text {
+  margin: 0;
+  min-height: 2.8em;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: #1f1132;
+}
+
+@media (min-width: 640px) {
+  .yae-story-wrap {
+    flex-direction: row;
+    align-items: flex-end;
+    padding-left: 10px;
+  }
+
+  .yae-avatar {
+    width: 142px;
+    height: 142px;
+    margin-bottom: -10px;
+    margin-top: -22px;
+    margin-right: -18px;
+  }
+
+  .yae-story-box {
+    padding: 18px 24px 18px 34px;
+  }
+
+  /* Speech Bubble Tail pointing left toward Yae */
+  .yae-story-box::before {
+    top: auto;
+    bottom: 28px;
+    left: -8px;
+    transform: rotate(-45deg);
+  }
+}
+
+.footer {
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--shrine-border);
+  margin-top: auto;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--shrine-text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+}
+
+.footer-dot {
+  color: var(--shrine-gold);
+  opacity: 0.6;
+}
+
+/* =========================================================
+   Main Stage & Shared Typography
+   ========================================================= */
 .stage-main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 20px 0 28px;
+  justify-content: flex-start;
+  padding: 34px 0 36px;
 }
 
 .page-wrap {
@@ -281,46 +890,50 @@ textarea {
 }
 
 .page-wrap.narrow {
-  max-width: 960px;
+  max-width: 980px;
 }
 
 .page-header {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 28px;
+  max-width: 700px;
+  margin: 0 auto 30px;
 }
 
 .page-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 15px;
+  padding: 5px 14px;
   border-radius: 999px;
-  border: 2px solid var(--clay-lilac-border);
-  background: var(--clay-lilac-bg);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--clay-lilac-text);
-  margin-bottom: 12px;
+  border: 1px solid var(--shrine-gold-border);
+  background: var(--shrine-gold-bg);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--shrine-gold);
+  margin-bottom: 14px;
 }
 
 .page-title {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  color: var(--shrine-washi);
 }
 
 .page-desc {
-  margin: 10px 0 0;
-  font-size: 0.95rem;
-  color: var(--clay-text-muted);
+  margin: 12px 0 0;
+  font-size: 0.96rem;
+  color: var(--shrine-text-muted);
 }
 
-/* Clay Buttons */
+/* =========================================================
+   Buttons (Grand Narukami Shrine Controls)
+   ========================================================= */
 .clay-btn {
   display: inline-flex;
   align-items: center;
@@ -328,86 +941,114 @@ textarea {
   gap: 8px;
   min-height: 44px;
   padding: 9px 18px;
-  border: 3px solid var(--clay-border);
-  border-radius: 16px;
-  background: var(--clay-surface-2);
-  box-shadow: var(--clay-shadow-sm);
-  color: var(--clay-text);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  border: 1px solid var(--shrine-border-strong);
+  border-radius: 12px;
+  background: var(--shrine-surface-2);
+  box-shadow: var(--shrine-shadow-sm);
+  color: var(--shrine-washi);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 180ms var(--ease-bounce), box-shadow 180ms ease, border-color 160ms ease, color 160ms ease;
+  transition: transform 150ms var(--ease-out), border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
-.clay-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--clay-primary);
-  color: #c7d2fe;
+.clay-btn:not(:disabled):active {
+  transform: scale(0.96);
 }
 
-.clay-btn:active {
-  transform: translateY(1px) scale(0.98);
-  box-shadow: var(--clay-shadow-active);
-}
-
+/* Primary Button — Sacred Ofuda / Shrine Seal Style */
 .clay-btn-primary {
-  border-color: #818cf8;
-  background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
-  color: #ffffff;
-  box-shadow: var(--clay-btn-primary);
+  position: relative;
+  border: 1px solid rgba(245, 195, 108, 0.65);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--shrine-vermilion) 0%, var(--shrine-vermilion-deep) 100%);
+  color: #fffaf5;
+  letter-spacing: 0.02em;
+  box-shadow:
+    var(--shrine-shadow-cta),
+    inset 0 0 0 2px rgba(16, 9, 27, 0.25),
+    inset 0 0 0 3px rgba(245, 195, 108, 0.34);
 }
 
-.clay-btn-primary:hover {
-  border-color: #a5b4fc;
-  color: #ffffff;
-  transform: translateY(-2px) scale(1.01);
+.clay-btn-primary::before,
+.clay-btn-primary::after {
+  content: '❖';
+  font-size: 0.65rem;
+  color: rgba(245, 195, 108, 0.85);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.clay-btn-primary:not(:disabled):active {
+  transform: translateY(1px) scale(0.96);
 }
 
 .clay-btn-mint {
-  border-color: var(--clay-mint-border);
-  background: var(--clay-mint-bg);
-  color: var(--clay-mint-text);
+  border-color: var(--shrine-mint-border);
+  background: var(--shrine-mint-bg);
+  color: var(--shrine-mint-text);
 }
 
 .clay-btn-lg {
-  min-height: 56px;
-  padding: 14px 40px;
+  min-height: 54px;
+  padding: 13px 34px;
   font-size: 0.98rem;
-  border-radius: 22px;
+  border-radius: 12px;
 }
 
-/* Page 1: Landing Hero */
+@media (hover: hover) {
+  .clay-btn:hover {
+    border-color: var(--shrine-sakura-border);
+    background: var(--shrine-surface-hover);
+    color: var(--shrine-washi);
+  }
+  .clay-btn-primary:hover {
+    transform: translateY(-2px);
+    border-color: var(--shrine-gold);
+    background: linear-gradient(180deg, #f43f5e 0%, var(--shrine-vermilion) 100%);
+    color: #ffffff;
+  }
+}
+
+/* =========================================================
+   Page 1–4 Baseline Shrine Compatibility Styles
+   (To be refined per-page in Tahap 2, 3, and 4)
+   ========================================================= */
 .hero-clay {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
-  padding: 46px 30px;
-  border-radius: 30px;
-  border: 3px solid var(--clay-border);
-  background: var(--clay-card);
-  box-shadow: var(--clay-shadow);
+  padding: 44px 28px;
+  border-radius: 24px;
+  border: 1px solid var(--shrine-border-strong);
+  background: rgba(24, 15, 40, 0.82);
+  box-shadow: var(--shrine-shadow);
 }
 
 .hero-title {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
   font-weight: 700;
   line-height: 1.22;
-  letter-spacing: -0.03em;
+  color: var(--shrine-washi);
 }
 
 .hero-subtitle {
   margin: 18px auto 0;
-  max-width: 600px;
+  max-width: 620px;
   font-size: 1rem;
-  color: var(--clay-text-muted);
+  color: var(--shrine-text-muted);
   line-height: 1.7;
 }
 
+.hero-subtitle strong {
+  color: var(--shrine-washi);
+}
+
 .hero-cta-wrap {
-  margin-top: 32px;
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -415,91 +1056,87 @@ textarea {
 }
 
 .hero-note {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--clay-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--shrine-text-muted);
 }
 
 .hero-features {
   margin-top: 36px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .feature-clay {
-  padding: 22px;
-  border-radius: 22px;
-  border: 3px solid var(--clay-border);
-  background: var(--clay-surface-2);
-  box-shadow: var(--clay-shadow-sm);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--shrine-border);
+  background: rgba(34, 22, 56, 0.65);
   text-align: left;
-  transition: transform 200ms var(--ease-bounce);
-}
-
-.feature-clay:hover {
-  transform: translateY(-3px);
+  transition: transform 180ms var(--ease-out), border-color 150ms ease;
 }
 
 .feature-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
-  border: 2px solid transparent;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
 }
 
 .feature-icon.blue {
-  background: var(--clay-blue-bg);
-  border-color: var(--clay-blue-border);
-  color: var(--clay-blue-text);
+  background: var(--shrine-sakura-bg);
+  border-color: var(--shrine-sakura-border);
+  color: var(--shrine-sakura-soft);
 }
 
 .feature-icon.mint {
-  background: var(--clay-mint-bg);
-  border-color: var(--clay-mint-border);
-  color: var(--clay-mint-text);
+  background: var(--shrine-electro-bg);
+  border-color: var(--shrine-electro-border);
+  color: var(--shrine-electro-soft);
 }
 
 .feature-icon.peach {
-  background: var(--clay-peach-bg);
-  border-color: var(--clay-peach-border);
-  color: var(--clay-peach-text);
+  background: var(--shrine-gold-bg);
+  border-color: var(--shrine-gold-border);
+  color: var(--shrine-gold);
 }
 
 .feature-clay h3 {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
   font-weight: 700;
+  color: var(--shrine-washi);
 }
 
 .feature-clay p {
   margin: 6px 0 0;
-  font-size: 0.85rem;
-  color: var(--clay-text-muted);
+  font-size: 0.86rem;
+  color: var(--shrine-text-muted);
 }
 
-/* Page 2: Prerequisites */
+/* Page 2 */
 .prereq-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .prereq-card {
-  border-radius: 24px;
-  border: 3px solid var(--clay-border);
-  background: var(--clay-card);
-  box-shadow: var(--clay-shadow);
-  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--shrine-border-strong);
+  background: var(--shrine-surface);
+  box-shadow: var(--shrine-shadow);
+  padding: 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
 }
 
 .prereq-top {
@@ -510,47 +1147,61 @@ textarea {
 }
 
 .prereq-num {
-  width: 44px;
-  height: 44px;
-  border-radius: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--clay-lilac-bg);
-  border: 2px solid var(--clay-lilac-border);
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
+  background: var(--shrine-gold-bg);
+  border: 1px solid var(--shrine-gold-border);
+  font-family: var(--font-serif);
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--clay-lilac-text);
+  color: var(--shrine-gold);
 }
 
 .prereq-card h3 {
   margin: 14px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
 }
 
 .prereq-card p {
   margin: 0;
-  font-size: 0.86rem;
-  color: var(--clay-text-muted);
+  font-size: 0.88rem;
+  color: var(--shrine-text-muted);
 }
 
 .kv-clay {
-  border-radius: 16px;
-  border: 2px solid var(--clay-border);
-  background: var(--clay-inset);
+  border-radius: 12px;
+  border: 1px solid var(--shrine-border);
+  background: var(--shrine-inset);
   padding: 12px 14px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--clay-text-muted);
+  font-size: 0.76rem;
+  color: var(--shrine-text-muted);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 6px 14px;
 }
 
 .kv-clay strong {
-  color: var(--clay-text);
+  color: var(--shrine-washi);
+}
+
+.kv-link {
+  color: var(--shrine-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .kv-link:hover {
+    color: var(--shrine-sakura-soft);
+  }
 }
 
 .check-chip {
@@ -559,42 +1210,45 @@ textarea {
   gap: 6px;
   min-height: 36px;
   padding: 6px 14px;
-  border: 2px solid var(--clay-border);
+  border: 1px solid var(--shrine-border-strong);
   border-radius: 999px;
-  background: var(--clay-surface-2);
-  box-shadow: var(--clay-shadow-sm);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  background: var(--shrine-surface-2);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--clay-text-muted);
+  color: var(--shrine-text-muted);
   cursor: pointer;
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.check-chip:active {
+  transform: scale(0.96);
 }
 
 .check-chip[aria-pressed='true'] {
-  background: var(--clay-mint-bg);
-  border-color: var(--clay-mint-border);
-  color: var(--clay-mint-text);
+  background: var(--shrine-mint-bg);
+  border-color: var(--shrine-mint-border);
+  color: var(--shrine-mint-text);
 }
 
-/* Page 3: Stack & Level */
+/* Page 3 */
 .step3-section {
   margin-bottom: 28px;
 }
 
 .section-label {
   margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--clay-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--shrine-gold);
+  letter-spacing: 0.01em;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
 .grid-2 {
@@ -608,26 +1262,25 @@ textarea {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  min-height: 152px;
-  padding: 22px;
-  border: 3px solid var(--clay-border);
-  border-radius: 24px;
-  background: var(--clay-card);
-  box-shadow: var(--clay-shadow-sm);
+  min-height: 148px;
+  padding: 20px;
+  border: 1px solid var(--shrine-border-strong);
+  border-radius: 18px;
+  background: var(--shrine-surface);
+  box-shadow: var(--shrine-shadow-sm);
   text-align: left;
   cursor: pointer;
-  transition: transform 200ms var(--ease-bounce), border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+  transition: transform 150ms var(--ease-out), border-color 150ms ease, background-color 150ms ease;
 }
 
-.select-card:hover {
-  transform: translateY(-4px);
-  border-color: #818cf8;
+.select-card:active {
+  transform: scale(0.98);
 }
 
 .select-card[aria-pressed='true'] {
-  border-color: var(--clay-primary);
-  background: var(--clay-surface-2);
-  box-shadow: var(--clay-shadow-active);
+  border-color: var(--shrine-electro);
+  background: var(--shrine-surface-2);
+  box-shadow: var(--shrine-shadow-active);
 }
 
 .select-card-head {
@@ -638,59 +1291,64 @@ textarea {
 }
 
 .select-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 15px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--clay-inset);
-  border: 2px solid var(--clay-border);
-  color: var(--clay-text-muted);
+  background: var(--shrine-inset);
+  border: 1px solid var(--shrine-border);
+  color: var(--shrine-text-muted);
 }
 
 .select-card[aria-pressed='true'] .select-icon {
-  background: var(--clay-lilac-bg);
-  border-color: var(--clay-lilac-border);
-  color: var(--clay-lilac-text);
+  background: var(--shrine-electro-bg);
+  border-color: var(--shrine-electro-border);
+  color: var(--shrine-electro-soft);
 }
 
 .select-title {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
   font-weight: 700;
-  color: var(--clay-text);
+  color: var(--shrine-washi);
 }
 
 .select-desc {
   margin: 6px 0 0;
-  font-size: 0.83rem;
-  color: var(--clay-text-muted);
+  font-size: 0.85rem;
+  color: var(--shrine-text-muted);
 }
 
 .level-badge {
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--clay-peach-bg);
-  border: 2px solid var(--clay-peach-border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--clay-peach-text);
+  background: var(--shrine-gold-bg);
+  border: 1px solid var(--shrine-gold-border);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--shrine-gold);
 }
 
 .soft-note {
   margin-top: 14px;
   padding: 12px 16px;
-  border-radius: 16px;
-  border: 2px solid var(--clay-border);
-  background: var(--clay-inset);
-  font-size: 0.81rem;
-  color: var(--clay-text-muted);
+  border-radius: 12px;
+  border: 1px solid var(--shrine-border);
+  border-left: 3px solid var(--shrine-gold);
+  background: rgba(13, 7, 23, 0.75);
+  font-size: 0.84rem;
+  color: var(--shrine-text-muted);
 }
 
-/* Page 4: Compact top bar + independent dual-pane without scroll trapping */
+.soft-note strong {
+  color: var(--shrine-washi);
+}
+
+/* Page 4 */
 .p4-bar {
   display: flex;
   flex-wrap: wrap;
@@ -709,9 +1367,10 @@ textarea {
 
 .p4-title {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 700;
+  color: var(--shrine-washi);
 }
 
 .split-layout {
@@ -724,14 +1383,14 @@ textarea {
 .config-panel,
 .output-panel {
   min-width: 0;
-  border-radius: 26px;
-  border: 3px solid var(--clay-border);
-  background: var(--clay-card);
-  box-shadow: var(--clay-shadow);
-  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--shrine-border-strong);
+  background: var(--shrine-surface);
+  box-shadow: var(--shrine-shadow);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .cat-tabs {
@@ -745,30 +1404,23 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 42px;
+  min-height: 40px;
   padding: 8px 14px;
-  border: 2px solid var(--clay-border);
-  border-radius: 14px;
-  background: var(--clay-surface-2);
-  box-shadow: var(--clay-shadow-sm);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  border: 1px solid var(--shrine-border);
+  border-radius: 10px;
+  background: var(--shrine-surface-2);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--clay-text-muted);
+  color: var(--shrine-text-muted);
   cursor: pointer;
-  transition: transform 180ms var(--ease-bounce), border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-.cat-tab:hover {
-  transform: translateY(-2px);
-  color: var(--clay-text);
+  transition: transform 150ms var(--ease-out), border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .cat-tab[aria-selected='true'] {
-  border-color: var(--clay-primary);
-  background: var(--clay-lilac-bg);
-  color: var(--clay-lilac-text);
-  box-shadow: var(--clay-shadow-active);
+  border-color: var(--shrine-electro);
+  background: var(--shrine-electro-bg);
+  color: var(--shrine-washi);
 }
 
 .clay-toggle {
@@ -778,15 +1430,14 @@ textarea {
   gap: 12px;
   width: 100%;
   min-width: 0;
-  min-height: 58px;
+  min-height: 56px;
   padding: 12px 14px;
-  border: 2px solid var(--clay-border);
-  border-radius: 18px;
-  background: var(--clay-surface-2);
-  box-shadow: var(--clay-shadow-sm);
+  border: 1px solid var(--shrine-border);
+  border-radius: 14px;
+  background: var(--shrine-surface-2);
   text-align: left;
   cursor: pointer;
-  transition: transform 180ms var(--ease-bounce), border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .clay-toggle > div {
@@ -794,15 +1445,9 @@ textarea {
   flex: 1;
 }
 
-.clay-toggle:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: #818cf8;
-}
-
 .clay-toggle[aria-checked='true'] {
-  border-color: var(--clay-primary);
-  background: #232d4b;
-  box-shadow: var(--clay-shadow-active);
+  border-color: var(--shrine-electro-border);
+  background: rgba(168, 85, 247, 0.1);
 }
 
 .clay-toggle:disabled {
@@ -811,9 +1456,9 @@ textarea {
 }
 
 .toggle-title {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--clay-text);
+  color: var(--shrine-washi);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -822,39 +1467,39 @@ textarea {
 
 .toggle-sub {
   margin: 3px 0 0;
-  font-size: 0.75rem;
-  color: var(--clay-text-muted);
+  font-size: 0.78rem;
+  color: var(--shrine-text-muted);
 }
 
 .pill-tag {
   padding: 2px 8px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  background: var(--clay-mint-bg);
-  color: var(--clay-mint-text);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--shrine-gold-bg);
+  color: var(--shrine-gold);
 }
 
 .pill-tag.danger {
-  background: var(--clay-danger-bg);
-  color: var(--clay-danger-text);
+  background: var(--shrine-vermilion-bg);
+  color: var(--shrine-vermilion-soft);
 }
 
 .clay-switch {
   position: relative;
-  width: 50px;
-  height: 28px;
+  width: 46px;
+  height: 26px;
   border-radius: 999px;
-  border: 2px solid var(--clay-border);
-  background: var(--clay-inset);
+  border: 1px solid var(--shrine-border-input);
+  background: var(--shrine-inset);
   flex-shrink: 0;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .clay-toggle[aria-checked='true'] .clay-switch {
-  background: var(--clay-primary);
-  border-color: #818cf8;
+  background: var(--shrine-electro);
+  border-color: var(--shrine-electro-soft);
 }
 
 .clay-switch-knob {
@@ -864,13 +1509,12 @@ textarea {
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  background: #f8fafc;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-  transition: transform 200ms var(--ease-bounce);
+  background: var(--shrine-washi);
+  transition: transform 180ms var(--ease-out);
 }
 
 .clay-toggle[aria-checked='true'] .clay-switch-knob {
-  transform: translateX(22px);
+  transform: translateX(20px);
 }
 
 .field {
@@ -881,9 +1525,9 @@ textarea {
 }
 
 .field label {
-  font-size: 0.77rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--clay-text);
+  color: var(--shrine-washi);
 }
 
 .field input,
@@ -892,24 +1536,24 @@ textarea {
   width: 100%;
   min-width: 0;
   padding: 9px 12px;
-  border: 2px solid var(--clay-border);
-  border-radius: 14px;
-  background: var(--clay-inset);
+  border: 1px solid var(--shrine-border-input);
+  border-radius: 10px;
+  background: var(--shrine-inset);
   font-family: var(--font-mono);
-  font-size: 0.81rem;
-  color: var(--clay-text);
-  transition: border-color 160ms ease;
+  font-size: 0.82rem;
+  color: var(--shrine-text);
+  transition: border-color 150ms ease;
 }
 
 .field input:focus,
 .field select:focus {
-  border-color: var(--clay-primary);
+  border-color: var(--shrine-gold);
 }
 
 .field-help {
   margin: 0;
-  font-size: 0.72rem;
-  color: var(--clay-text-muted);
+  font-size: 0.75rem;
+  color: var(--shrine-text-muted);
 }
 
 .group-stack {
@@ -918,39 +1562,563 @@ textarea {
   gap: 12px;
 }
 
-/* Output Panel */
+/* =========================================================
+   Tahap 3: Omamori Stack Selector, Omikuji Vertical Slips,
+   Gohei Toggles, Shimenawa Dividers, Connected Gate Flow,
+   Ema Wooden Output Frame & Omamori Copy Toast
+   ========================================================= */
+
+/* 1. Omamori Stack Selector (Cloth Charm Pouch + Cord + Tassel) */
+.omamori-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.omamori-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 180ms var(--ease-out);
+}
+
+.omamori-card:active {
+  transform: scale(0.97);
+}
+
+/* Top Braided Cord */
+.omamori-cord {
+  width: 28px;
+  height: 18px;
+  border: 3px solid var(--shrine-vermilion);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  margin-bottom: -3px;
+  position: relative;
+  z-index: 2;
+  transition: border-color 180ms ease;
+}
+
+.omamori-pouch {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px 22px;
+  border-radius: 14px 14px 18px 18px;
+  clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 100%, 0% 100%, 0% 10%);
+  background:
+    linear-gradient(160deg, #25153c 0%, #180e29 65%, #130a22 100%);
+  border: 1px solid var(--shrine-border-strong);
+  box-shadow: var(--shrine-shadow);
+  transition: border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease;
+}
+
+.omamori-pouch::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px 10px 13px 13px;
+  border: 1px dashed rgba(245, 195, 108, 0.25);
+  pointer-events: none;
+}
+
+/* Ornamental Knot on Pouch Top */
+.omamori-knot {
+  width: 26px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--shrine-vermilion), var(--shrine-gold), var(--shrine-vermilion));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.omamori-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.omamori-selected-badge {
+  color: var(--shrine-gold);
+  font-size: 0.95rem;
+}
+
+.omamori-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Bottom Hanging Tassel */
+.omamori-tassel {
+  width: 12px;
+  height: 28px;
+  margin-top: -2px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, var(--shrine-gold) 0%, var(--shrine-vermilion) 40%, #9f1239 100%);
+  transform-origin: top center;
+  opacity: 0.72;
+  transition: opacity 180ms ease;
+}
+
+/* Selected Omamori: Gold Glow & Swaying Tassel */
+.omamori-card[aria-pressed='true'] .omamori-cord {
+  border-color: var(--shrine-gold);
+}
+
+.omamori-card[aria-pressed='true'] .omamori-pouch {
+  border-color: var(--shrine-gold);
+  background: linear-gradient(160deg, #2f1a4d 0%, #201238 65%, #170c2a 100%);
+  box-shadow:
+    0 12px 30px -8px rgba(245, 195, 108, 0.45),
+    0 0 0 1px rgba(245, 195, 108, 0.55);
+}
+
+.omamori-card[aria-pressed='true'] .select-icon {
+  background: var(--shrine-gold-bg);
+  border-color: var(--shrine-gold);
+  color: var(--shrine-gold);
+}
+
+.omamori-card[aria-pressed='true'] .omamori-tassel {
+  opacity: 1;
+  background: linear-gradient(180deg, #fde68a 0%, var(--shrine-gold) 55%, var(--shrine-vermilion) 100%);
+  animation: tasselSway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes tasselSway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* 2. Omikuji Vertical Fortune Slip Cards (ratio ~1:2.4) */
+.omikuji-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.omikuji-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.omikuji-card {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  min-height: 360px;
+  padding: 0;
+  border: 1px solid rgba(245, 195, 108, 0.72);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #faf3e3 0%, var(--shrine-washi) 70%, #eadac0 100%);
+  box-shadow:
+    0 16px 32px -12px rgba(4, 1, 10, 0.78),
+    inset 0 0 0 4px rgba(244, 234, 213, 0.9),
+    inset 0 0 0 5px rgba(190, 18, 60, 0.28);
+  color: #1c102b;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
+}
+
+.omikuji-card:active {
+  transform: scale(0.97);
+}
+
+.omikuji-kop {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, var(--shrine-vermilion) 0%, var(--shrine-vermilion-deep) 100%);
+  color: #fffaf5;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-bottom: 2px solid var(--shrine-gold);
+}
+
+.omikuji-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 26px;
+}
+
+.omikuji-fortune {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(225, 29, 72, 0.12);
+  border: 1px solid rgba(190, 18, 60, 0.35);
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9f1239;
+}
+
+.omikuji-tier {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #4a2c5a;
+}
+
+.omikuji-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1a0e29;
+  line-height: 1.3;
+}
+
+.omikuji-desc {
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: #2f1b45;
+}
+
+/* Red Hanko Stamp "選" when selected */
+.omikuji-card[aria-pressed='true'] {
+  box-shadow:
+    0 18px 36px -10px rgba(245, 195, 108, 0.5),
+    0 0 0 2px var(--shrine-gold),
+    inset 0 0 0 4px rgba(244, 234, 213, 0.9),
+    inset 0 0 0 5px rgba(225, 29, 72, 0.55);
+}
+
+.omikuji-hanko {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2.5px solid #be123c;
+  background: rgba(225, 29, 72, 0.08);
+  color: #be123c;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(190, 18, 60, 0.35);
+}
+
+/* "!" Info Drawer on Omikuji */
+.omikuji-info-drawer {
+  width: 100%;
+  max-width: 240px;
+}
+
+.omikuji-info-btn {
+  list-style: none;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border-radius: 999px;
+  border: 1px solid var(--shrine-gold-border);
+  background: var(--shrine-surface-2);
+  color: var(--shrine-gold);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+}
+
+.omikuji-info-btn::-webkit-details-marker {
+  display: none;
+}
+
+.omikuji-info-drawer[open] .omikuji-info-btn {
+  background: var(--shrine-gold);
+  color: #1a0e29;
+  border-color: var(--shrine-gold);
+}
+
+.omikuji-drawer-body {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--shrine-gold-border);
+  background: var(--shrine-surface);
+  box-shadow: var(--shrine-shadow);
+  text-align: left;
+  font-size: 0.78rem;
+  color: var(--shrine-text);
+  animation: tabFadeIn 180ms var(--ease-out) both;
+}
+
+.omikuji-drawer-body strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-serif);
+  color: var(--shrine-gold);
+}
+
+.omikuji-drawer-body ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--shrine-text-muted);
+}
+
+/* 3. Gohei Active Indicator & Shimenawa Thin Divider */
+.gohei-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--shrine-text-subtle);
+  opacity: 0.35;
+  transform: scale(0.88);
+  transition: opacity 180ms ease, transform 180ms var(--ease-out), color 180ms ease;
+}
+
+.clay-toggle[aria-checked='true'] .gohei-indicator {
+  color: var(--shrine-gold);
+  opacity: 1;
+  transform: scale(1);
+  filter: drop-shadow(0 0 6px rgba(245, 195, 108, 0.75));
+}
+
+.shimenawa-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  color: var(--shrine-gold);
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+.shimenawa-divider::before,
+.shimenawa-divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 195, 108, 0.42) 0px,
+    rgba(245, 195, 108, 0.42) 4px,
+    rgba(168, 85, 247, 0.2) 4px,
+    rgba(168, 85, 247, 0.2) 8px
+  );
+  border-radius: 999px;
+}
+
+/* 4. Connected Mini-Gates Flow Strip */
 .flow-strip {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: 2px solid var(--clay-border);
-  background: var(--clay-inset);
+  gap: 8px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--shrine-border);
+  background: var(--shrine-inset);
   flex-shrink: 0;
 }
 
 .flow-chip {
-  padding: 4px 9px;
-  border-radius: 9px;
-  border: 2px solid var(--clay-border);
-  background: var(--clay-surface-2);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px 4px;
+  margin-right: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--shrine-border-strong);
+  border-top: 2px solid var(--shrine-vermilion);
+  background: var(--shrine-surface-2);
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.71rem;
   font-weight: 600;
-  color: var(--clay-text);
+  color: var(--shrine-washi);
+}
+
+/* Connecting Line Between Mini Gates */
+.flow-chip:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--shrine-vermilion), var(--shrine-gold));
+  transform: translateY(-50%);
+  opacity: 0.65;
+}
+
+.flow-chip:last-child {
+  margin-right: 0;
+}
+
+.flow-gate-cap {
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  right: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--shrine-vermilion);
+  pointer-events: none;
 }
 
 .flow-chip.gate {
-  border-color: var(--clay-mint-border);
-  background: var(--clay-mint-bg);
-  color: var(--clay-mint-text);
+  border-color: var(--shrine-gold-border);
+  border-top-color: var(--shrine-gold);
+  background: var(--shrine-gold-bg);
+  color: var(--shrine-gold);
+}
+
+.flow-chip.gate .flow-gate-cap {
+  background: var(--shrine-gold);
 }
 
 .flow-chip.off {
-  opacity: 0.42;
+  opacity: 0.34;
+  border-top-color: var(--shrine-border);
+  color: var(--shrine-text-muted);
   text-decoration: line-through;
+}
+
+.flow-chip.off .flow-gate-cap {
+  background: var(--shrine-border-strong);
+}
+
+.flow-chip.off::after {
+  opacity: 0.22;
+}
+
+/* 5. Output Actions & Omamori Copy Toast */
+.output-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-btn-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.omamori-toast {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px 7px;
+  border-radius: 6px 6px 8px 8px;
+  clip-path: polygon(12% 0%, 88% 0%, 100% 18%, 100% 100%, 0% 100%, 0% 18%);
+  background: linear-gradient(180deg, var(--shrine-vermilion) 0%, var(--shrine-vermilion-deep) 100%);
+  border: 1px solid var(--shrine-gold);
+  color: #fffaf5;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -4px rgba(5, 2, 12, 0.75);
+  pointer-events: none;
+  animation: toastPop 200ms var(--ease-out) both;
+}
+
+.omamori-toast-cord {
+  width: 12px;
+  height: 4px;
+  margin-bottom: 2px;
+  border-radius: 999px;
+  background: var(--shrine-gold);
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* 6. Ema Wooden Plaque Frame Wrapping .code-frame */
+.ema-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 300px;
+  padding: 12px 10px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(180, 130, 82, 0.34);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 200, 0.018) 0px,
+      rgba(255, 232, 200, 0.018) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, #271828 0%, #1d1122 50%, #160d1c 100%);
+  box-shadow:
+    0 14px 30px -12px rgba(4, 1, 10, 0.8),
+    inset 0 1px 0 rgba(245, 195, 108, 0.22);
+}
+
+.ema-cord {
+  width: 96px;
+  height: 20px;
+  margin: -18px auto 4px;
+  pointer-events: none;
+}
+
+.ema-cord svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .output-top {
@@ -970,28 +2138,32 @@ textarea {
 
 .out-tab {
   min-height: 36px;
-  padding: 6px 11px;
-  border: 2px solid var(--clay-border);
-  border-radius: 12px;
-  background: var(--clay-surface-2);
+  padding: 6px 12px;
+  border: 1px solid var(--shrine-border);
+  border-radius: 10px;
+  background: var(--shrine-surface-2);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: var(--clay-text-muted);
+  color: var(--shrine-text-muted);
   cursor: pointer;
 }
 
 .out-tab[aria-selected='true'] {
-  border-color: var(--clay-primary);
-  background: var(--clay-lilac-bg);
-  color: var(--clay-lilac-text);
+  border-color: var(--shrine-electro);
+  background: var(--shrine-electro-bg);
+  color: var(--shrine-washi);
 }
 
+/* Code Frame — ALWAYS solid dark, zero animation behind it */
 .code-frame {
-  border-radius: 18px;
-  border: 2px solid var(--clay-border);
-  background: #0b0f1b;
-  color: #f8fafc;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  border-radius: 14px;
+  border: 1px solid var(--shrine-border-strong);
+  background: var(--shrine-code-bg);
+  color: #f8f4ec;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1006,25 +2178,27 @@ textarea {
   align-items: center;
   gap: 8px;
   padding: 9px 14px;
-  background: #141c30;
-  border-bottom: 1px solid var(--clay-border);
+  background: var(--shrine-code-bar);
+  border-bottom: 1px solid var(--shrine-border);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--clay-text-muted);
+  font-size: 0.74rem;
+  color: var(--shrine-text-muted);
 }
 
 .code-scroll {
   overflow: auto;
   padding: 14px;
   flex: 1;
+  background: var(--shrine-code-bg);
+  overscroll-behavior: contain;
 }
 
 .code-pre {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.65;
-  color: #f8fafc;
+  color: #f8f4ec;
 }
 
 .code-line {
@@ -1036,7 +2210,7 @@ textarea {
   user-select: none;
   padding-right: 16px;
   text-align: right;
-  color: rgba(148, 163, 184, 0.45);
+  color: rgba(184, 169, 201, 0.5);
 }
 
 .code-txt {
@@ -1052,10 +2226,10 @@ textarea {
   border: 0;
   resize: none;
   padding: 14px 16px;
-  background: #0b0f1b;
-  color: #f8fafc;
+  background: var(--shrine-code-bg);
+  color: #f8f4ec;
   font-family: var(--font-mono);
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   line-height: 1.65;
   outline: none;
 }
@@ -1065,22 +2239,22 @@ textarea {
   align-items: flex-start;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: 14px;
-  border: 2px solid var(--clay-border);
-  background: var(--clay-inset);
-  font-size: 0.75rem;
-  color: var(--clay-text-muted);
+  border-radius: 12px;
+  border: 1px solid var(--shrine-gold-border);
+  background: var(--shrine-gold-bg);
+  font-size: 0.78rem;
+  color: var(--shrine-washi);
   flex-shrink: 0;
 }
 
 .warn-pill.error {
-  border-color: var(--clay-danger-border);
-  background: var(--clay-danger-bg);
-  color: var(--clay-danger-text);
+  border-color: var(--shrine-vermilion-border);
+  background: var(--shrine-vermilion-bg);
+  color: var(--shrine-vermilion-soft);
 }
 
 .wizard-nav {
-  margin-top: 22px;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1088,18 +2262,37 @@ textarea {
   gap: 14px;
 }
 
-.footer {
-  padding: 14px 0 22px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--clay-text-muted);
-}
-
-/* Independent Scrollbar Styling */
 .pane-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #36456b transparent;
+  scrollbar-color: rgba(184, 169, 201, 0.35) transparent;
+}
+
+@media (hover: hover) {
+  .select-card:hover {
+    border-color: var(--shrine-sakura-border);
+    background: var(--shrine-surface-2);
+  }
+  .omamori-card:hover {
+    transform: translateY(-3px);
+  }
+  .omamori-card:hover .omamori-pouch {
+    border-color: var(--shrine-gold-border);
+  }
+  .omikuji-card:hover {
+    transform: translateY(-4px);
+  }
+  .omikuji-info-btn:hover {
+    border-color: var(--shrine-gold);
+    background: var(--shrine-surface-hover);
+  }
+  .cat-tab:hover,
+  .out-tab:hover {
+    border-color: var(--shrine-sakura-border);
+    color: var(--shrine-washi);
+  }
+  .clay-toggle:hover:not(:disabled) {
+    border-color: var(--shrine-sakura-border);
+  }
 }
 
 @media (min-width: 640px) {
@@ -1108,25 +2301,31 @@ textarea {
   }
   .hero-features,
   .prereq-grid,
-  .grid-3 {
+  .grid-3,
+  .omamori-grid,
+  .omikuji-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .omikuji-card {
+    aspect-ratio: 1 / 2.2;
   }
 }
 
 @media (min-width: 1024px) {
   .split-layout {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    height: calc(100dvh - 195px);
-    min-height: 460px;
+    height: calc(100dvh - 220px);
+    min-height: 440px;
     align-items: stretch;
   }
   .config-panel,
   .output-panel {
     height: 100%;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 
@@ -1134,10 +2333,24 @@ textarea {
   html {
     scroll-behavior: auto;
   }
+  .sakura-field {
+    display: none;
+  }
+  .shrine-moon-wrap,
+  .shrine-mountains-wrap,
+  .shrine-sakura-corner,
+  .kitsunebi,
+  .shide-paper,
+  .yae-avatar,
+  .omamori-tassel,
+  .omamori-toast {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
