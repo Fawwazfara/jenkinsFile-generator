@@ -30,18 +30,69 @@
   };
 
   const CONFIG_TABS = [
-    { id: 'build', label: 'Dasar & Test', icon: 'wrench' },
-    { id: 'security', label: 'Keamanan & Trivy', icon: 'shield' },
-    { id: 'docker', label: 'Docker & Image', icon: 'container' },
-    { id: 'deploy', label: 'Deploy & Notif', icon: 'rocket' },
+    { id: 'build', label: 'Dasar & Test', labelEn: 'Build & Test', icon: 'wrench' },
+    { id: 'security', label: 'Keamanan & Trivy', labelEn: 'Security & Trivy', icon: 'shield' },
+    { id: 'docker', label: 'Docker & Image', labelEn: 'Docker & Image', icon: 'container' },
+    { id: 'deploy', label: 'Deploy & Notif', labelEn: 'Deploy & Notify', icon: 'rocket' },
   ];
 
   const OUTPUT_TABS = [
-    { id: 'simple', label: 'Ringkas', filename: 'Jenkinsfile' },
-    { id: 'modular', label: 'Modular', filename: 'Jenkinsfile' },
-    { id: 'dockerfile', label: 'Dockerfile', filename: 'Dockerfile' },
-    { id: 'gitleaks', label: 'gitleaks.toml', filename: 'gitleaks.toml' },
+    { id: 'simple', label: 'Ringkas', labelEn: 'Concise', filename: 'Jenkinsfile' },
+    { id: 'modular', label: 'Modular', labelEn: 'Modular', filename: 'Jenkinsfile' },
+    { id: 'dockerfile', label: 'Dockerfile', labelEn: 'Dockerfile', filename: 'Dockerfile' },
+    { id: 'gitleaks', label: 'gitleaks.toml', labelEn: 'gitleaks.toml', filename: 'gitleaks.toml' },
   ];
+
+  const STACK_EN = {
+    laravel: { tagline: 'Composer + Pint + PHPStan + Artisan Test (+ optional Vite/Node)' },
+    nodejs: { tagline: 'NestJS / Express with npm, yarn, or pnpm' },
+    go: { tagline: 'Go modules + golangci-lint + go test -race + binary build' },
+  };
+
+  const LEVEL_EN = {
+    mvp: {
+      label: 'Simple / MVP',
+      badge: 'Level 1 · Fast CI',
+      description: 'Great for prototypes, assignments, or small APIs. Focuses on lint, unit tests, and secret scanning without waiting for Docker builds.',
+      highlights: [
+        'Lint & Unit Tests enabled',
+        'Gitleaks secret scan enabled (warning mode)',
+        'Dependency audit enabled (non-blocking)',
+        'Docker & Deploy disabled for faster runs',
+      ],
+    },
+    standard: {
+      label: 'Team / Standard',
+      badge: 'Level 2 · Standard CI/CD',
+      description: 'Ideal for team apps deployed with containers. Adds strict Gitleaks, production build, and Docker Build & Push.',
+      highlights: [
+        'All basic checks + production build',
+        'Strict Gitleaks (fail build on leaked secrets)',
+        'Docker Build & Push to Docker Hub / GHCR',
+        'Auto-tag with Git SHA + latest tag',
+      ],
+    },
+    enterprise: {
+      label: 'Large Scale / Enterprise',
+      badge: 'Level 3 · Full DevSecOps',
+      description: 'For critical production services. Enables strict Static Analysis, Hadolint, Trivy CVE Gate (block push/deploy on Critical CVEs), and multi-arch Buildx.',
+      highlights: [
+        'Strict Static Analysis & archived coverage/reports',
+        'Strict Dependency Audit (failOnError: true)',
+        'Hadolint Dockerfile lint + Trivy Critical CVE Gate',
+        'Docker Buildx multi-platform (amd64 + arm64)',
+      ],
+    },
+  };
+
+  let currentLang = 'id';
+  try {
+    if (localStorage.getItem('narukami_lang') === 'en') currentLang = 'en';
+  } catch (_) {}
+
+  function tx(idText, enText) {
+    return currentLang === 'en' ? enText : idText;
+  }
 
   let currentPage = 1;
   let animatePage = false;
@@ -171,22 +222,29 @@
               </span>
             </div>
 
-            <div class="progress-box" aria-label="Progres bab ${currentPage} dari 4">
-              <span class="progress-label">Bab ${currentPage} / 4</span>
-              <div
-                class="progress-torii-list"
-                role="progressbar"
-                aria-valuenow="${currentPage}"
-                aria-valuemin="1"
-                aria-valuemax="4"
-                aria-label="Progres langkah ${currentPage} dari 4"
-              >
-                ${steps
-                  .map((n) => {
-                    const cls = n < currentPage ? 'done' : n === currentPage ? 'current' : 'upcoming';
-                    return `<span class="torii-step ${cls}" aria-hidden="true">${miniToriiSvg}</span>`;
-                  })
-                  .join('')}
+            <div class="topbar-controls">
+              <div class="lang-switch" role="group" aria-label="${tx('Pilih bahasa', 'Select language')}">
+                <button type="button" class="lang-btn" data-lang="id" aria-pressed="${currentLang === 'id'}">ID</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="${currentLang === 'en'}">EN</button>
+              </div>
+
+              <div class="progress-box" aria-label="${tx(`Progres bab ${currentPage} dari 4`, `Chapter ${currentPage} of 4 progress`)}">
+                <span class="progress-label">${tx(`Bab ${currentPage} / 4`, `Chapter ${currentPage} / 4`)}</span>
+                <div
+                  class="progress-torii-list"
+                  role="progressbar"
+                  aria-valuenow="${currentPage}"
+                  aria-valuemin="1"
+                  aria-valuemax="4"
+                  aria-label="${tx(`Progres langkah ${currentPage} dari 4`, `Step ${currentPage} of 4 progress`)}"
+                >
+                  ${steps
+                    .map((n) => {
+                      const cls = n < currentPage ? 'done' : n === currentPage ? 'current' : 'upcoming';
+                      return `<span class="torii-step ${cls}" aria-hidden="true">${miniToriiSvg}</span>`;
+                    })
+                    .join('')}
+                </div>
               </div>
             </div>
           </div>
@@ -201,45 +259,49 @@
     return `
       <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
         <section class="hero-clay">
-          <span class="page-kicker">Jenkins Shared Library · Tanpa Backend</span>
-          <h1 class="hero-title">Buat Jenkinsfile Siap Pakai dalam Hitungan Menit</h1>
+          <span class="page-kicker">${tx('Jenkins Shared Library · Tanpa Backend', 'Jenkins Shared Library · Zero Backend')}</span>
+          <h1 class="hero-title">${tx('Buat Jenkinsfile Siap Pakai dalam Hitungan Menit', 'Generate a Production-Ready Jenkinsfile in Minutes')}</h1>
           <p class="hero-subtitle">
-            Web ini membantu Anda dan tim memakai <strong>Jenkins Shared Library</strong> secara mandiri
-            tanpa menghafal sintaks Groovy. Ikuti prasyarat singkat, pilih stack aplikasi, centang fitur CI/CD
-            yang dibutuhkan, lalu salin atau edit hasilnya.
+            ${tx(
+              'Web ini membantu Anda dan tim memakai <strong>Jenkins Shared Library</strong> secara mandiri tanpa menghafal sintaks Groovy. Ikuti prasyarat singkat, pilih stack aplikasi, centang fitur CI/CD yang dibutuhkan, lalu salin atau edit hasilnya.',
+              'This tool helps you and your team adopt <strong>Jenkins Shared Library</strong> effortlessly without memorizing Groovy syntax. Check quick prerequisites, pick your stack, toggle the CI/CD stages you need, then copy or edit the output.'
+            )}
           </p>
 
           ${renderYaeStoryBox({
             image: 'yae',
             speaker: 'Yae Miko',
-            role: 'Guuji Grand Narukami Shrine',
-            text: 'Selamat datang di puncak Gunung Yougou, kecilku. Biar kutuliskan gulungan Jenkinsfile yang rapi agar pipeline timmu berjalan mulus tanpa drama.',
-            alt: 'Yae Miko menulis gulungan Jenkinsfile',
+            role: tx('Guuji Grand Narukami Shrine', 'Guuji of the Grand Narukami Shrine'),
+            text: tx(
+              'Selamat datang di puncak Gunung Yougou, kecilku. Biar kutuliskan gulungan Jenkinsfile yang rapi agar pipeline timmu berjalan mulus tanpa drama.',
+              'Welcome to the summit of Mt. Yougou, little one. Allow me to ink a crisp Jenkinsfile scroll so your team’s pipeline runs smoothly without drama.'
+            ),
+            alt: tx('Yae Miko menulis gulungan Jenkinsfile', 'Yae Miko writing a Jenkinsfile scroll'),
           })}
 
           <div class="hero-cta-wrap">
             <button type="button" class="clay-btn clay-btn-primary clay-btn-lg" data-go-page="2">
-              <span>Mulai</span>
+              <span>${tx('Mulai', 'Get Started')}</span>
               ${ICONS.arrowRight}
             </button>
-            <span class="hero-note">4 langkah singkat · 100% di browser Anda</span>
+            <span class="hero-note">${tx('4 langkah singkat · 100% di browser Anda', '4 quick steps · 100% in your browser')}</span>
           </div>
 
           <div class="hero-features">
             <div class="feature-clay">
               <div class="feature-icon blue">${ICONS.boxes}</div>
               <h3>Multi-Stack</h3>
-              <p>Mendukung Laravel/PHP, Node.js (NestJS/Express), dan Go (Fiber).</p>
+              <p>${tx('Mendukung Laravel/PHP, Node.js (NestJS/Express), dan Go (Fiber).', 'Supports Laravel/PHP, Node.js (NestJS/Express), and Go (Fiber).')}</p>
             </div>
             <div class="feature-clay">
               <div class="feature-icon mint">${ICONS.shield}</div>
               <h3>DevSecOps Gate</h3>
-              <p>Gitleaks cek secret bocor, audit dependensi, serta Trivy CVE Critical untuk kode &amp; image.</p>
+              <p>${tx('Gitleaks cek secret bocor, audit dependensi, serta Trivy CVE Critical untuk kode &amp; image.', 'Gitleaks secret scanning, dependency audits, and Trivy Critical CVE gates for code &amp; container images.')}</p>
             </div>
             <div class="feature-clay">
               <div class="feature-icon peach">${ICONS.sparkles}</div>
-              <h3>Rekomendasi Skala</h3>
-              <p>Preset otomatis untuk proyek MVP sederhana hingga standar produksi Enterprise.</p>
+              <h3>${tx('Rekomendasi Skala', 'Scale Presets')}</h3>
+              <p>${tx('Preset otomatis untuk proyek MVP sederhana hingga standar produksi Enterprise.', 'Auto-configured presets from lightweight MVP projects to Enterprise production standards.')}</p>
             </div>
           </div>
         </section>
@@ -254,25 +316,31 @@
         <div class="page-back-row">
           <button type="button" class="clay-btn topbar-back-btn" data-go-page="1">
             ${ICONS.arrowLeft}
-            <span>Kembali</span>
+            <span>${tx('Kembali', 'Back')}</span>
           </button>
         </div>
 
         <div class="page-wrap narrow">
           <div class="page-header">
-          <span class="page-kicker">Langkah 2 dari 4 · Prasyarat</span>
-          <h1 class="page-title">Persiapkan Jenkins Anda Terlebih Dahulu</h1>
+          <span class="page-kicker">${tx('Langkah 2 dari 4 · Prasyarat', 'Step 2 of 4 · Prerequisites')}</span>
+          <h1 class="page-title">${tx('Persiapkan Jenkins Anda Terlebih Dahulu', 'Prepare Your Jenkins Server First')}</h1>
           <p class="page-desc">
-            Pastikan tiga hal dasar ini sudah siap di server Jenkins dan repository aplikasi sebelum memakai skrip yang dihasilkan.
+            ${tx(
+              'Pastikan tiga hal dasar ini sudah siap di server Jenkins dan repository aplikasi sebelum memakai skrip yang dihasilkan.',
+              'Make sure these three essentials are ready on your Jenkins server and application repository before using the generated script.'
+            )}
           </p>
         </div>
 
         ${renderYaeStoryBox({
           image: 'yae2',
           speaker: 'Yae Miko',
-          role: 'Catatan Persiapan Kuil',
-          text: 'Ritual yang baik selalu dimulai dengan persiapan yang teliti. Tandai ketiga prasyarat di bawah bila server Jenkins-mu sudah siap.',
-          alt: 'Yae Miko memeriksa prasyarat',
+          role: tx('Catatan Persiapan Kuil', 'Shrine Preparation Notes'),
+          text: tx(
+            'Ritual yang baik selalu dimulai dengan persiapan yang teliti. Tandai ketiga prasyarat di bawah bila server Jenkins-mu sudah siap.',
+            'Every proper ritual begins with careful preparation. Mark each prerequisite below once your Jenkins server is ready.'
+          ),
+          alt: tx('Yae Miko memeriksa prasyarat', 'Yae Miko checking prerequisites'),
         })}
 
         <div class="prereq-grid">
@@ -281,13 +349,15 @@
               <div class="prereq-top">
                 <span class="prereq-num">01</span>
                 <button type="button" class="check-chip" data-prereq="library" aria-pressed="${prereqChecked.library}">
-                  ${ICONS.check} ${prereqChecked.library ? 'Siap' : 'Tandai'}
+                  ${ICONS.check} ${prereqChecked.library ? tx('Siap', 'Ready') : tx('Tandai', 'Mark')}
                 </button>
               </div>
-              <h3>Daftarkan Global Trusted Pipeline Library</h3>
+              <h3>${tx('Daftarkan Global Trusted Pipeline Library', 'Register Global Trusted Pipeline Library')}</h3>
               <p>
-                Masuk ke <strong>Manage Jenkins → System → Global Trusted Pipeline Libraries</strong>, lalu daftarkan
-                repository <code class="mono">shared-library-jenkins</code> dengan metode <strong>Modern SCM → Git</strong> agar bisa dipanggil oleh project mana pun.
+                ${tx(
+                  'Masuk ke <strong>Manage Jenkins → System → Global Trusted Pipeline Libraries</strong>, lalu daftarkan repository <code class="mono">shared-library-jenkins</code> dengan metode <strong>Modern SCM → Git</strong> agar bisa dipanggil oleh project mana pun.',
+                  'Go to <strong>Manage Jenkins → System → Global Trusted Pipeline Libraries</strong>, then register the <code class="mono">shared-library-jenkins</code> repository using <strong>Modern SCM → Git</strong> so any project can invoke it.'
+                )}
               </p>
             </div>
             <div class="kv-clay">
@@ -303,13 +373,15 @@
               <div class="prereq-top">
                 <span class="prereq-num">02</span>
                 <button type="button" class="check-chip" data-prereq="agent" aria-pressed="${prereqChecked.agent}">
-                  ${ICONS.check} ${prereqChecked.agent ? 'Siap' : 'Tandai'}
+                  ${ICONS.check} ${prereqChecked.agent ? tx('Siap', 'Ready') : tx('Tandai', 'Mark')}
                 </button>
               </div>
-              <h3>Agent Docker &amp; Credentials</h3>
+              <h3>${tx('Agent Docker &amp; Credentials', 'Docker Agent &amp; Credentials')}</h3>
               <p>
-                Pastikan Jenkins agent memiliki akses Docker (<code class="mono">/var/run/docker.sock</code>).
-                Semua tool build, test, dan scan dijalankan di dalam container.
+                ${tx(
+                  'Pastikan Jenkins agent memiliki akses Docker (<code class="mono">/var/run/docker.sock</code>). Semua tool build, test, dan scan dijalankan di dalam container.',
+                  'Ensure your Jenkins agent has Docker access (<code class="mono">/var/run/docker.sock</code>). All build, test, and security scan tools run inside containers.'
+                )}
               </p>
             </div>
             <div class="kv-clay">
@@ -324,19 +396,21 @@
               <div class="prereq-top">
                 <span class="prereq-num">03</span>
                 <button type="button" class="check-chip" data-prereq="rootfile" aria-pressed="${prereqChecked.rootfile}">
-                  ${ICONS.check} ${prereqChecked.rootfile ? 'Siap' : 'Tandai'}
+                  ${ICONS.check} ${prereqChecked.rootfile ? tx('Siap', 'Ready') : tx('Tandai', 'Mark')}
                 </button>
               </div>
-              <h3>Buat File Jenkinsfile di Root Project</h3>
+              <h3>${tx('Buat File Jenkinsfile di Root Project', 'Create Jenkinsfile at Project Root')}</h3>
               <p>
-                Siapkan file bernama <code class="mono">Jenkinsfile</code> di root folder repository aplikasi Anda
-                (atau tentukan <code class="mono">workDir</code> bila memakai monorepo).
+                ${tx(
+                  'Siapkan file bernama <code class="mono">Jenkinsfile</code> di root folder repository aplikasi Anda (atau tentukan <code class="mono">workDir</code> bila memakai monorepo).',
+                  'Prepare a file named <code class="mono">Jenkinsfile</code> at the root of your app repository (or set <code class="mono">workDir</code> if using a monorepo).'
+                )}
               </p>
             </div>
             <div class="kv-clay">
-              <span>Nama File</span><strong>Jenkinsfile</strong>
-              <span>Lokasi</span><strong>Root Repository</strong>
-              <span>Isi Skrip</span><strong>Di-generate di Langkah 4</strong>
+              <span>${tx('Nama File', 'Filename')}</span><strong>Jenkinsfile</strong>
+              <span>${tx('Lokasi', 'Location')}</span><strong>Root Repository</strong>
+              <span>${tx('Isi Skrip', 'Script Content')}</span><strong>${tx('Di-generate di Langkah 4', 'Generated in Step 4')}</strong>
             </div>
           </article>
         </div>
@@ -344,10 +418,10 @@
         <div class="wizard-nav">
           <button type="button" class="clay-btn" data-go-page="1">
             ${ICONS.arrowLeft}
-            <span>Kembali</span>
+            <span>${tx('Kembali', 'Back')}</span>
           </button>
           <button type="button" class="clay-btn clay-btn-primary" data-go-page="3">
-            <span>Lanjut: Pilih Stack</span>
+            <span>${tx('Lanjut: Pilih Stack', 'Next: Choose Stack')}</span>
             ${ICONS.arrowRight}
           </button>
         </div>
@@ -363,33 +437,40 @@
         <div class="page-back-row">
           <button type="button" class="clay-btn topbar-back-btn" data-go-page="2">
             ${ICONS.arrowLeft}
-            <span>Kembali</span>
+            <span>${tx('Kembali', 'Back')}</span>
           </button>
         </div>
 
         <div class="page-wrap narrow">
           <div class="page-header">
-          <span class="page-kicker">Langkah 3 dari 4 · Profil Proyek</span>
-          <h1 class="page-title">Pilih Stack &amp; Skala Project Anda</h1>
+          <span class="page-kicker">${tx('Langkah 3 dari 4 · Profil Proyek', 'Step 3 of 4 · Project Profile')}</span>
+          <h1 class="page-title">${tx('Pilih Stack &amp; Skala Project Anda', 'Choose Your Stack &amp; Project Scale')}</h1>
           <p class="page-desc">
-            Pilihan stack menentukan runner dan tool build, sedangkan skala project mengisi rekomendasi tahap CI/CD secara otomatis.
+            ${tx(
+              'Pilihan stack menentukan runner dan tool build, sedangkan skala project mengisi rekomendasi tahap CI/CD secara otomatis.',
+              'Your stack determines the container runner and build tools, while project scale pre-fills recommended CI/CD stages automatically.'
+            )}
           </p>
         </div>
 
         ${renderYaeStoryBox({
           image: 'yae1',
           speaker: 'Yae Miko',
-          role: 'Pemilihan Gulungan',
-          text: 'Pilih stack utama dan skala proyekmu. Aku sudah menyiapkan preset dari MVP kilat hingga gerbang DevSecOps penuh.',
-          alt: 'Yae Miko memegang kartu preset',
+          role: tx('Pemilihan Gulungan', 'Scroll Selection'),
+          text: tx(
+            'Pilih stack utama dan skala proyekmu. Aku sudah menyiapkan preset dari MVP kilat hingga gerbang DevSecOps penuh.',
+            'Choose your main stack and project scale. I have prepared presets ranging from a swift MVP to a full DevSecOps gate.'
+          ),
+          alt: tx('Yae Miko memegang kartu preset', 'Yae Miko holding preset cards'),
         })}
 
         <div class="step3-section">
-          <h2 class="section-label">1. Stack Aplikasi Utama · Jimat Omamori</h2>
+          <h2 class="section-label">${tx('1. Stack Aplikasi Utama · Jimat Omamori', '1. Primary Application Stack · Omamori Charm')}</h2>
           <div class="omamori-grid">
             ${Object.values(STACK_DEFINITIONS)
-              .map(
-                (s) => `
+              .map((s) => {
+                const tagline = currentLang === 'en' && STACK_EN[s.id] ? STACK_EN[s.id].tagline : s.tagline;
+                return `
               <button type="button" class="omamori-card" data-stack="${s.id}" aria-pressed="${state.type === s.id}">
                 <span class="omamori-cord" aria-hidden="true"></span>
                 <span class="omamori-pouch">
@@ -400,50 +481,56 @@
                   </span>
                   <span class="omamori-body">
                     <span class="select-title">${esc(s.label)}</span>
-                    <span class="select-desc">${esc(s.tagline)}</span>
+                    <span class="select-desc">${esc(tagline)}</span>
                   </span>
                 </span>
                 <span class="omamori-tassel" aria-hidden="true"></span>
-              </button>`
-              )
+              </button>`;
+              })
               .join('')}
           </div>
           <div class="soft-note">
-            <strong>Project gabungan / monorepo?</strong> Untuk Laravel + frontend Vite/Node, pilih <strong>Laravel</strong>
-            (opsi <code class="mono">withNode</code> tersedia di langkah berikut). Untuk monorepo multi-service, Anda bisa mengatur
-            <code class="mono">workDir</code> per service pada halaman generator.
+            ${tx(
+              '<strong>Project gabungan / monorepo?</strong> Untuk Laravel + frontend Vite/Node, pilih <strong>Laravel</strong> (opsi <code class="mono">withNode</code> tersedia di langkah berikut). Untuk monorepo multi-service, Anda bisa mengatur <code class="mono">workDir</code> per service pada halaman generator.',
+              '<strong>Fullstack / monorepo project?</strong> For Laravel + Vite/Node frontend, choose <strong>Laravel</strong> (the <code class="mono">withNode</code> option is available in the next step). For multi-service monorepos, set <code class="mono">workDir</code> per service on the generator page.'
+            )}
           </div>
         </div>
 
         <div class="step3-section">
-          <h2 class="section-label">2. Rekomendasi Skala Project · Omikuji</h2>
+          <h2 class="section-label">${tx('2. Rekomendasi Skala Project · Omikuji', '2. Recommended Project Scale · Omikuji')}</h2>
           <div class="omikuji-grid">
             ${Object.values(LEVEL_PRESETS)
               .map((p) => {
+                const enPreset = currentLang === 'en' ? LEVEL_EN[p.id] : null;
+                const pLabel = enPreset ? enPreset.label : p.label;
+                const pBadge = enPreset ? enPreset.badge : p.badge;
+                const pDesc = enPreset ? enPreset.description : p.description;
+                const pHighlights = enPreset ? enPreset.highlights : p.highlights || [];
                 const fortuneMap = {
-                  mvp: '小吉 · Cepat',
-                  standard: '中吉 · Seimbang',
-                  enterprise: '大吉 · Penuh',
+                  mvp: tx('小吉 · Cepat', '小吉 · Fast'),
+                  standard: tx('中吉 · Seimbang', '中吉 · Balanced'),
+                  enterprise: tx('大吉 · Penuh', '大吉 · Full'),
                 };
-                const fortuneLabel = fortuneMap[p.id] || '吉 · Rekomendasi';
+                const fortuneLabel = fortuneMap[p.id] || tx('吉 · Rekomendasi', '吉 · Recommended');
                 return `
               <div class="omikuji-slot">
                 <button type="button" class="omikuji-card" data-level="${p.id}" aria-pressed="${state.level === p.id}">
                   <span class="omikuji-kop">御神籤 · OMIKUJI</span>
                   <span class="omikuji-body">
                     <span class="omikuji-fortune">${esc(fortuneLabel)}</span>
-                    <span class="omikuji-tier">${esc(p.badge)}</span>
-                    <span class="omikuji-title">${esc(p.label)}</span>
-                    <span class="omikuji-desc">${esc(p.description)}</span>
+                    <span class="omikuji-tier">${esc(pBadge)}</span>
+                    <span class="omikuji-title">${esc(pLabel)}</span>
+                    <span class="omikuji-desc">${esc(pDesc)}</span>
                   </span>
-                  ${state.level === p.id ? '<span class="omikuji-hanko" aria-label="Terpilih">選</span>' : ''}
+                  ${state.level === p.id ? `<span class="omikuji-hanko" aria-label="${tx('Terpilih', 'Selected')}">選</span>` : ''}
                 </button>
                 <details class="omikuji-info-drawer">
-                  <summary class="omikuji-info-btn" data-info-preset="${p.id}" aria-label="Penjelasan ${esc(p.label)}">!</summary>
+                  <summary class="omikuji-info-btn" data-info-preset="${p.id}" aria-label="${tx('Penjelasan', 'Details')} ${esc(pLabel)}">!</summary>
                   <div class="omikuji-drawer-body">
-                    <strong>${esc(p.label)}</strong>
+                    <strong>${esc(pLabel)}</strong>
                     <ul>
-                      ${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}
+                      ${pHighlights.map((h) => `<li>${esc(h)}</li>`).join('')}
                     </ul>
                   </div>
                 </details>
@@ -456,10 +543,10 @@
         <div class="wizard-nav">
           <button type="button" class="clay-btn" data-go-page="2">
             ${ICONS.arrowLeft}
-            <span>Kembali</span>
+            <span>${tx('Kembali', 'Back')}</span>
           </button>
           <button type="button" class="clay-btn clay-btn-primary" data-go-page="4">
-            <span>Lanjut: Pilih CI/CD &amp; Generate</span>
+            <span>${tx('Lanjut: Pilih CI/CD &amp; Generate', 'Next: Configure CI/CD &amp; Generate')}</span>
             ${ICONS.arrowRight}
           </button>
         </div>
@@ -489,10 +576,10 @@
             })}
             ${textFieldHtml({ id: 'cfg-ltest', path: 'laravel.testCmd', label: 'Test Command', value: state.laravel.testCmd })}
           </div>
-          ${toggleHtml({ path: 'laravel.withNode', checked: state.laravel.withNode, label: 'Build Frontend (withNode)', description: 'Jalankan npm install & npm run build untuk aset Vite/Mix.', badge: 'Fullstack' })}
-          ${toggleHtml({ path: 'laravel.lintEnabled', checked: state.laravel.lintEnabled, label: 'Code Style (Laravel Pint)', description: 'Cek kerapian kode PHP.' })}
-          ${toggleHtml({ path: 'laravel.staticAnalysisEnabled', checked: state.laravel.staticAnalysisEnabled, label: 'Static Analysis (PHPStan)', description: 'Deteksi error tipe level=max.', badge: 'Enterprise' })}
-          ${toggleHtml({ path: 'laravel.testEnabled', checked: state.laravel.testEnabled, label: 'Artisan / PHPUnit Test', description: 'Jalankan unit & feature test.' })}
+          ${toggleHtml({ path: 'laravel.withNode', checked: state.laravel.withNode, label: 'Build Frontend (withNode)', description: tx('Jalankan npm install & npm run build untuk aset Vite/Mix.', 'Run npm install & npm run build for Vite/Mix assets.'), badge: 'Fullstack' })}
+          ${toggleHtml({ path: 'laravel.lintEnabled', checked: state.laravel.lintEnabled, label: 'Code Style (Laravel Pint)', description: tx('Cek kerapian kode PHP.', 'Check PHP code formatting.') })}
+          ${toggleHtml({ path: 'laravel.staticAnalysisEnabled', checked: state.laravel.staticAnalysisEnabled, label: 'Static Analysis (PHPStan)', description: tx('Deteksi error tipe level=max.', 'Detect type issues at level=max.'), badge: 'Enterprise' })}
+          ${toggleHtml({ path: 'laravel.testEnabled', checked: state.laravel.testEnabled, label: 'Artisan / PHPUnit Test', description: tx('Jalankan unit & feature test.', 'Run unit & feature tests.') })}
         `;
       } else if (state.type === 'nodejs') {
         stackFields = `
@@ -521,9 +608,9 @@
             })}
           </div>
           ${textFieldHtml({ id: 'cfg-ntest', path: 'nodejs.testCmd', label: 'Test Command', value: state.nodejs.testCmd })}
-          ${toggleHtml({ path: 'nodejs.lintEnabled', checked: state.nodejs.lintEnabled, label: 'Lint Kode', description: 'Jalankan npm run lint sebelum test.' })}
-          ${toggleHtml({ path: 'nodejs.buildEnabled', checked: state.nodejs.buildEnabled, label: 'Build Produksi', description: 'Kompilasi TypeScript / NestJS (npm run build).' })}
-          ${toggleHtml({ path: 'nodejs.testEnabled', checked: state.nodejs.testEnabled, label: 'Unit Test', description: 'Jalankan test suite aplikasi.' })}
+          ${toggleHtml({ path: 'nodejs.lintEnabled', checked: state.nodejs.lintEnabled, label: tx('Lint Kode', 'Lint Code'), description: tx('Jalankan npm run lint sebelum test.', 'Run npm run lint before tests.') })}
+          ${toggleHtml({ path: 'nodejs.buildEnabled', checked: state.nodejs.buildEnabled, label: tx('Build Produksi', 'Production Build'), description: tx('Kompilasi TypeScript / NestJS (npm run build).', 'Compile TypeScript / NestJS (npm run build).') })}
+          ${toggleHtml({ path: 'nodejs.testEnabled', checked: state.nodejs.testEnabled, label: 'Unit Test', description: tx('Jalankan test suite aplikasi.', 'Run the application test suite.') })}
         `;
       } else {
         stackFields = `
@@ -541,10 +628,10 @@
             })}
             ${textFieldHtml({ id: 'cfg-goout', path: 'go.buildOutput', label: 'Binary Output Path', value: state.go.buildOutput })}
           </div>
-          ${toggleHtml({ path: 'go.lintEnabled', checked: state.go.lintEnabled, label: 'golangci-lint', description: 'Lint statis standar Go.' })}
-          ${toggleHtml({ path: 'go.testEnabled', checked: state.go.testEnabled, label: 'Go Test (-race + coverage)', description: 'Jalankan go test ./... dengan race detector.' })}
-          ${toggleHtml({ path: 'go.archiveCoverage', checked: state.go.archiveCoverage, label: 'Archive coverage.out', description: 'Simpan laporan coverage ke artifact Jenkins.' })}
-          ${toggleHtml({ path: 'go.buildEnabled', checked: state.go.buildEnabled, label: 'Compile Binary (go build)', description: 'Pastikan binary ter-compile sebelum Docker.' })}
+          ${toggleHtml({ path: 'go.lintEnabled', checked: state.go.lintEnabled, label: 'golangci-lint', description: tx('Lint statis standar Go.', 'Standard Go static linter.') })}
+          ${toggleHtml({ path: 'go.testEnabled', checked: state.go.testEnabled, label: 'Go Test (-race + coverage)', description: tx('Jalankan go test ./... dengan race detector.', 'Run go test ./... with race detector.') })}
+          ${toggleHtml({ path: 'go.archiveCoverage', checked: state.go.archiveCoverage, label: 'Archive coverage.out', description: tx('Simpan laporan coverage ke artifact Jenkins.', 'Save coverage report as a Jenkins artifact.') })}
+          ${toggleHtml({ path: 'go.buildEnabled', checked: state.go.buildEnabled, label: 'Compile Binary (go build)', description: tx('Pastikan binary ter-compile sebelum Docker.', 'Ensure binary compiles cleanly before Docker.') })}
         `;
       }
 
@@ -552,13 +639,13 @@
         <div class="group-stack ${animClass}">
           <div class="grid-2">
             ${textFieldHtml({ id: 'cfg-agent', path: 'agent', label: 'Jenkins Agent Label', value: state.agent, placeholder: 'docker' })}
-            ${textFieldHtml({ id: 'cfg-workdir', path: 'workDir', label: 'Monorepo Subfolder (workDir)', value: state.workDir, placeholder: 'kosong = root repo' })}
+            ${textFieldHtml({ id: 'cfg-workdir', path: 'workDir', label: 'Monorepo Subfolder (workDir)', value: state.workDir, placeholder: tx('kosong = root repo', 'empty = repo root') })}
           </div>
-          ${toggleHtml({ path: 'skipCheckout', checked: !state.skipCheckout, label: 'Checkout Kode dari Git', description: 'Ambil source code repository di awal pipeline.' })}
+          ${toggleHtml({ path: 'skipCheckout', checked: !state.skipCheckout, label: tx('Checkout Kode dari Git', 'Git Source Checkout'), description: tx('Ambil source code repository di awal pipeline.', 'Fetch repository source code at the start of the pipeline.') })}
           ${
             !state.skipCheckout
               ? `<div class="grid-2">
-                  ${textFieldHtml({ id: 'cfg-branch', path: 'checkout.branch', label: 'Branch Target (opsional)', value: state.checkout.branch, placeholder: 'Sesuai SCM job' })}
+                  ${textFieldHtml({ id: 'cfg-branch', path: 'checkout.branch', label: tx('Branch Target (opsional)', 'Target Branch (optional)'), value: state.checkout.branch, placeholder: tx('Sesuai SCM job', 'Default SCM job branch') })}
                   ${textFieldHtml({ id: 'cfg-gitcred', path: 'checkout.credentialsId', label: 'Git Credentials ID', value: state.checkout.credentialsId, placeholder: 'github-ssh' })}
                 </div>`
               : ''
@@ -572,21 +659,21 @@
     if (configTab === 'security') {
       return `
         <div class="group-stack ${animClass}">
-          ${toggleHtml({ path: 'skipSecurity', checked: !state.skipSecurity, label: 'Aktifkan Stage Security Scan', description: 'Cek secret bocor, kerentanan dependency, dan Trivy CVE pada source code.' })}
+          ${toggleHtml({ path: 'skipSecurity', checked: !state.skipSecurity, label: tx('Aktifkan Stage Security Scan', 'Enable Security Scan Stage'), description: tx('Cek secret bocor, kerentanan dependency, dan Trivy CVE pada source code.', 'Scan for leaked secrets, vulnerable dependencies, and Trivy source CVEs.') })}
           ${
             !state.skipSecurity
               ? `
-                ${toggleHtml({ path: 'security.gitleaksEnabled', checked: state.security.gitleaksEnabled, label: 'Cek Secret Bocor (Gitleaks)', description: 'Deteksi token, API key, atau password yang ikut ter-commit.', badge: 'Secret Scan' })}
-                ${toggleHtml({ path: 'security.failOnFindings', checked: state.security.failOnFindings, disabled: !state.security.gitleaksEnabled, label: 'Gagalkan Pipeline Jika Ada Kebocoran', description: 'Hentikan build seketika saat Gitleaks menemukan secret.', badge: 'Gate', badgeTone: 'danger' })}
-                ${toggleHtml({ path: 'security.useBundledConfig', checked: state.security.useBundledConfig, disabled: !state.security.gitleaksEnabled, label: 'Gunakan gitleaks.toml Bawaan Library', description: 'Pakai allowlist lockfile & test data dari shared-library.' })}
-                ${toggleHtml({ path: 'security.dependencyAuditEnabled', checked: state.security.dependencyAuditEnabled, label: 'Audit Kerentanan Dependency', description: 'Jalankan composer audit / npm audit / govulncheck.' })}
-                ${toggleHtml({ path: 'security.dependencyAuditFailOnError', checked: state.security.dependencyAuditFailOnError, disabled: !state.security.dependencyAuditEnabled, label: 'Gagalkan Jika Audit Dependency Bermasalah', description: 'Default hanya peringatan; aktifkan untuk strict gate.' })}
+                ${toggleHtml({ path: 'security.gitleaksEnabled', checked: state.security.gitleaksEnabled, label: tx('Cek Secret Bocor (Gitleaks)', 'Secret Leak Scan (Gitleaks)'), description: tx('Deteksi token, API key, atau password yang ikut ter-commit.', 'Detect committed tokens, API keys, or passwords.'), badge: 'Secret Scan' })}
+                ${toggleHtml({ path: 'security.failOnFindings', checked: state.security.failOnFindings, disabled: !state.security.gitleaksEnabled, label: tx('Gagalkan Pipeline Jika Ada Kebocoran', 'Fail Pipeline on Secret Leaks'), description: tx('Hentikan build seketika saat Gitleaks menemukan secret.', 'Immediately halt the build if Gitleaks finds a secret.'), badge: 'Gate', badgeTone: 'danger' })}
+                ${toggleHtml({ path: 'security.useBundledConfig', checked: state.security.useBundledConfig, disabled: !state.security.gitleaksEnabled, label: tx('Gunakan gitleaks.toml Bawaan Library', 'Use Library Bundled gitleaks.toml'), description: tx('Pakai allowlist lockfile & test data dari shared-library.', 'Use lockfile & test-data allowlist from shared-library.') })}
+                ${toggleHtml({ path: 'security.dependencyAuditEnabled', checked: state.security.dependencyAuditEnabled, label: tx('Audit Kerentanan Dependency', 'Dependency Vulnerability Audit'), description: tx('Jalankan composer audit / npm audit / govulncheck.', 'Run composer audit / npm audit / govulncheck.') })}
+                ${toggleHtml({ path: 'security.dependencyAuditFailOnError', checked: state.security.dependencyAuditFailOnError, disabled: !state.security.dependencyAuditEnabled, label: tx('Gagalkan Jika Audit Dependency Bermasalah', 'Fail Build on Dependency Audit Issues'), description: tx('Default hanya peringatan; aktifkan untuk strict gate.', 'Warning-only by default; enable for a strict gate.') })}
                 ${
                   state.type === 'nodejs'
                     ? selectFieldHtml({
                         id: 'cfg-auditlevel',
                         path: 'security.auditLevel',
-                        label: 'Level Minimum Audit Node.js',
+                        label: tx('Level Minimum Audit Node.js', 'Node.js Minimum Audit Level'),
                         value: state.security.auditLevel,
                         options: [
                           { value: 'low', label: 'low' },
@@ -599,28 +686,31 @@
                 }
                 <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
                 <div class="soft-note" style="margin-top:4px;">
-                  <strong>Trivy Source Code Scan (<code class="mono">trivy fs</code>)</strong> — Memindai kode, lockfile, dan konfigurasi repo terhadap CVE Kritis tanpa perlu menunggu build Docker.
+                  ${tx(
+                    '<strong>Trivy Source Code Scan (<code class="mono">trivy fs</code>)</strong> — Memindai kode, lockfile, dan konfigurasi repo terhadap CVE Kritis tanpa perlu menunggu build Docker.',
+                    '<strong>Trivy Source Code Scan (<code class="mono">trivy fs</code>)</strong> — Scans code, lockfiles, and repo configs for Critical CVEs without waiting for a Docker build.'
+                  )}
                 </div>
-                ${toggleHtml({ path: 'security.trivyEnabled', checked: state.security.trivyEnabled, label: 'Trivy Code CVE Scan (trivy fs)', description: 'Periksa CVE Kritis pada kode/dependency repository Anda.', badge: 'Trivy FS' })}
+                ${toggleHtml({ path: 'security.trivyEnabled', checked: state.security.trivyEnabled, label: 'Trivy Code CVE Scan (trivy fs)', description: tx('Periksa CVE Kritis pada kode/dependency repository Anda.', 'Check for Critical CVEs in your repository code/dependencies.'), badge: 'Trivy FS' })}
                 ${
                   state.security.trivyEnabled
                     ? `
-                      ${toggleHtml({ path: 'security.trivyFailOnFindings', checked: state.security.trivyFailOnFindings, label: 'Gagalkan Build Jika Kode Ada CVE', description: 'Blokir pipeline bila Trivy FS menemukan kerentanan.', badge: 'CVE Gate', badgeTone: 'danger' })}
+                      ${toggleHtml({ path: 'security.trivyFailOnFindings', checked: state.security.trivyFailOnFindings, label: tx('Gagalkan Build Jika Kode Ada CVE', 'Fail Build if Source Has CVEs'), description: tx('Blokir pipeline bila Trivy FS menemukan kerentanan.', 'Block pipeline when Trivy FS detects vulnerabilities.'), badge: 'CVE Gate', badgeTone: 'danger' })}
                       <div class="grid-2">
                         ${selectFieldHtml({
                           id: 'cfg-trivyfs-sev',
                           path: 'security.trivySeverity',
-                          label: 'Severity Target Trivy FS',
+                          label: tx('Severity Target Trivy FS', 'Trivy FS Target Severity'),
                           value: state.security.trivySeverity,
                           options: [
-                            { value: 'CRITICAL', label: 'CRITICAL saja (Default)' },
+                            { value: 'CRITICAL', label: tx('CRITICAL saja (Default)', 'CRITICAL only (Default)') },
                             { value: 'HIGH,CRITICAL', label: 'HIGH, CRITICAL' },
                             { value: 'MEDIUM,HIGH,CRITICAL', label: 'MEDIUM, HIGH, CRITICAL' },
                           ],
                         })}
-                        ${toggleHtml({ path: 'security.trivyIgnoreUnfixed', checked: state.security.trivyIgnoreUnfixed, label: 'Ignore Unfixed CVE', description: 'Abaikan CVE yang belum ada patch.' })}
+                        ${toggleHtml({ path: 'security.trivyIgnoreUnfixed', checked: state.security.trivyIgnoreUnfixed, label: 'Ignore Unfixed CVE', description: tx('Abaikan CVE yang belum ada patch.', 'Ignore CVEs without a fix yet.') })}
                       </div>
-                      ${toggleHtml({ path: 'security.trivyArchiveReport', checked: state.security.trivyArchiveReport, label: 'Simpan trivy-fs-report.json', description: 'Arsipkan laporan scan kode di Jenkins.' })}
+                      ${toggleHtml({ path: 'security.trivyArchiveReport', checked: state.security.trivyArchiveReport, label: tx('Simpan trivy-fs-report.json', 'Archive trivy-fs-report.json'), description: tx('Arsipkan laporan scan kode di Jenkins.', 'Archive source scan report in Jenkins.') })}
                     `
                     : ''
                 }
@@ -634,11 +724,14 @@
     if (configTab === 'docker') {
       return `
         <div class="group-stack ${animClass}">
-          ${toggleHtml({ path: 'skipDocker', checked: !state.skipDocker, label: 'Aktifkan Build & Push Docker Image', description: 'Bangun image container dan kirim ke Docker Hub atau GHCR.' })}
+          ${toggleHtml({ path: 'skipDocker', checked: !state.skipDocker, label: tx('Aktifkan Build & Push Docker Image', 'Enable Docker Image Build & Push'), description: tx('Bangun image container dan kirim ke Docker Hub atau GHCR.', 'Build container image and push to Docker Hub or GHCR.') })}
           ${
             state.skipDocker
               ? `<div class="soft-note" style="margin-top:0;">
-                  Build Docker sedang dimatikan. Jika ingin cek CVE Kritis langsung di source code tanpa Docker, aktifkan <strong>Trivy Code CVE Scan (trivy fs)</strong> di tab <strong>Keamanan &amp; Trivy</strong>.
+                  ${tx(
+                    'Build Docker sedang dimatikan. Jika ingin cek CVE Kritis langsung di source code tanpa Docker, aktifkan <strong>Trivy Code CVE Scan (trivy fs)</strong> di tab <strong>Keamanan &amp; Trivy</strong>.',
+                    'Docker build is currently disabled. To scan for Critical CVEs directly in source code without Docker, enable <strong>Trivy Code CVE Scan (trivy fs)</strong> under the <strong>Security &amp; Trivy</strong> tab.'
+                  )}
                 </div>`
               : `
                 <div class="grid-2">
@@ -653,36 +746,36 @@
                     ],
                   })}
                   ${textFieldHtml({ id: 'cfg-dcreds', path: 'docker.credentialsId', label: 'Registry Credentials ID', value: state.docker.credentialsId, placeholder: 'ghcr-creds' })}
-                  ${textFieldHtml({ id: 'cfg-dimg', path: 'docker.imageName', label: 'Nama Image', value: state.docker.imageName, placeholder: 'my-org/app-name' })}
-                  ${textFieldHtml({ id: 'cfg-dtags', path: 'docker.additionalTags', label: 'Additional Tags (pisah koma)', value: state.docker.additionalTags, placeholder: 'latest' })}
+                  ${textFieldHtml({ id: 'cfg-dimg', path: 'docker.imageName', label: tx('Nama Image', 'Image Name'), value: state.docker.imageName, placeholder: 'my-org/app-name' })}
+                  ${textFieldHtml({ id: 'cfg-dtags', path: 'docker.additionalTags', label: tx('Additional Tags (pisah koma)', 'Additional Tags (comma-separated)'), value: state.docker.additionalTags, placeholder: 'latest' })}
                 </div>
                 <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
-                ${toggleHtml({ path: 'docker.scanImageEnabled', checked: state.docker.scanImageEnabled, label: 'Trivy Container Image Scan (trivy image)', description: 'Periksa CVE pada OS & library di dalam Docker image sebelum push.', badge: 'Trivy Image' })}
+                ${toggleHtml({ path: 'docker.scanImageEnabled', checked: state.docker.scanImageEnabled, label: 'Trivy Container Image Scan (trivy image)', description: tx('Periksa CVE pada OS & library di dalam Docker image sebelum push.', 'Scan OS & libraries inside the Docker image for CVEs before push.'), badge: 'Trivy Image' })}
                 ${
                   state.docker.scanImageEnabled
                     ? `
-                      ${toggleHtml({ path: 'docker.scanFailOnFindings', checked: state.docker.scanFailOnFindings, label: 'Gagalkan Push & Deploy Jika Image Ada CVE', description: 'Blokir push ke registry jika ditemukan CVE.', badge: 'CVE Gate', badgeTone: 'danger' })}
+                      ${toggleHtml({ path: 'docker.scanFailOnFindings', checked: state.docker.scanFailOnFindings, label: tx('Gagalkan Push & Deploy Jika Image Ada CVE', 'Block Push & Deploy on Image CVEs'), description: tx('Blokir push ke registry jika ditemukan CVE.', 'Block registry push if CVEs are found.'), badge: 'CVE Gate', badgeTone: 'danger' })}
                       <div class="grid-2">
                         ${selectFieldHtml({
                           id: 'cfg-sev',
                           path: 'docker.scanSeverity',
-                          label: 'Severity Target Trivy Image',
+                          label: tx('Severity Target Trivy Image', 'Trivy Image Target Severity'),
                           value: state.docker.scanSeverity,
                           options: [
-                            { value: 'CRITICAL', label: 'CRITICAL saja' },
+                            { value: 'CRITICAL', label: tx('CRITICAL saja', 'CRITICAL only') },
                             { value: 'HIGH,CRITICAL', label: 'HIGH, CRITICAL' },
                             { value: 'MEDIUM,HIGH,CRITICAL', label: 'MEDIUM, HIGH, CRITICAL' },
                           ],
                         })}
-                        ${toggleHtml({ path: 'docker.scanIgnoreUnfixed', checked: state.docker.scanIgnoreUnfixed, label: 'Ignore Unfixed CVE', description: 'Abaikan celah tanpa patch.' })}
+                        ${toggleHtml({ path: 'docker.scanIgnoreUnfixed', checked: state.docker.scanIgnoreUnfixed, label: 'Ignore Unfixed CVE', description: tx('Abaikan celah tanpa patch.', 'Ignore unpatched vulnerabilities.') })}
                       </div>
-                      ${toggleHtml({ path: 'docker.scanArchiveReport', checked: state.docker.scanArchiveReport, label: 'Simpan trivy-report.json', description: 'Arsipkan hasil scan image di Jenkins.' })}
+                      ${toggleHtml({ path: 'docker.scanArchiveReport', checked: state.docker.scanArchiveReport, label: tx('Simpan trivy-report.json', 'Archive trivy-report.json'), description: tx('Arsipkan hasil scan image di Jenkins.', 'Archive container scan report in Jenkins.') })}
                     `
                     : ''
                 }
-                ${toggleHtml({ path: 'docker.lintDockerfileEnabled', checked: state.docker.lintDockerfileEnabled, label: 'Lint Dockerfile (Hadolint)', description: 'Cek best-practice Dockerfile sebelum build.' })}
-                ${toggleHtml({ path: 'docker.push', checked: state.docker.push, label: 'Push ke Registry', description: 'Upload image setelah lolos Trivy.' })}
-                ${toggleHtml({ path: 'docker.buildx', checked: state.docker.buildx, label: 'Docker Buildx Multi-Platform', description: 'Build multi-architecture (amd64 & arm64).' })}
+                ${toggleHtml({ path: 'docker.lintDockerfileEnabled', checked: state.docker.lintDockerfileEnabled, label: 'Lint Dockerfile (Hadolint)', description: tx('Cek best-practice Dockerfile sebelum build.', 'Check Dockerfile best practices before building.') })}
+                ${toggleHtml({ path: 'docker.push', checked: state.docker.push, label: tx('Push ke Registry', 'Push to Registry'), description: tx('Upload image setelah lolos Trivy.', 'Upload image after passing Trivy.') })}
+                ${toggleHtml({ path: 'docker.buildx', checked: state.docker.buildx, label: 'Docker Buildx Multi-Platform', description: tx('Build multi-architecture (amd64 & arm64).', 'Build multi-architecture images (amd64 & arm64).') })}
                 ${state.docker.buildx ? textFieldHtml({ id: 'cfg-plat', path: 'docker.platform', label: 'Target Platform', value: state.docker.platform, placeholder: 'linux/amd64,linux/arm64' }) : ''}
               `
           }
@@ -692,19 +785,19 @@
 
     return `
       <div class="group-stack ${animClass}">
-        ${toggleHtml({ path: 'deploy.enabled', checked: state.deploy.enabled, label: 'Aktifkan Stage Deploy (CD)', description: 'Jalankan deployment otomatis setelah build & scan lolos.' })}
+        ${toggleHtml({ path: 'deploy.enabled', checked: state.deploy.enabled, label: tx('Aktifkan Stage Deploy (CD)', 'Enable Deploy Stage (CD)'), description: tx('Jalankan deployment otomatis setelah build & scan lolos.', 'Run automated deployment after build & scans pass.') })}
         ${
           state.deploy.enabled
             ? `
               ${selectFieldHtml({
                 id: 'cfg-dstrat',
                 path: 'deploy.strategy',
-                label: 'Strategi Deploy',
+                label: tx('Strategi Deploy', 'Deploy Strategy'),
                 value: state.deploy.strategy,
                 options: [
                   { value: 'ssh-compose', label: 'SSH + Docker Compose' },
                   { value: 'ssh-command', label: 'SSH Custom Command' },
-                  { value: 'webhook', label: 'Webhook (Coolify/Portainer/dll)' },
+                  { value: 'webhook', label: tx('Webhook (Coolify/Portainer/dll)', 'Webhook (Coolify/Portainer/etc.)') },
                 ],
               })}
               ${
@@ -728,13 +821,13 @@
                     </div>
                   `
               }
-              ${textFieldHtml({ id: 'cfg-dhc', path: 'deploy.healthCheckUrl', label: 'Health Check URL (opsional)', value: state.deploy.healthCheckUrl, placeholder: 'https://api.example.com/health' })}
+              ${textFieldHtml({ id: 'cfg-dhc', path: 'deploy.healthCheckUrl', label: tx('Health Check URL (opsional)', 'Health Check URL (optional)'), value: state.deploy.healthCheckUrl, placeholder: 'https://api.example.com/health' })}
             `
             : ''
         }
 
         <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
-        ${toggleHtml({ path: 'notifications.enabled', checked: state.notifications.enabled, label: 'Kirim Notifikasi Build', description: 'Beritahu tim saat pipeline sukses atau gagal.' })}
+        ${toggleHtml({ path: 'notifications.enabled', checked: state.notifications.enabled, label: tx('Kirim Notifikasi Build', 'Send Build Notifications'), description: tx('Beritahu tim saat pipeline sukses atau gagal.', 'Notify your team when a pipeline succeeds or fails.') })}
         ${
           state.notifications.enabled
             ? `
@@ -803,25 +896,25 @@
         .join('')}
 
       <div class="output-top">
-        <div class="out-tabs" role="tablist" aria-label="Pilih output file">
+        <div class="out-tabs" role="tablist" aria-label="${tx('Pilih output file', 'Select output file')}">
           ${OUTPUT_TABS.map(
             (t) => `
             <button type="button" class="out-tab" role="tab" aria-selected="${outputTab === t.id}" data-out-tab="${t.id}">
-              ${esc(t.label)}
+              ${esc(currentLang === 'en' && t.labelEn ? t.labelEn : t.label)}
             </button>`
           ).join('')}
         </div>
         <div class="output-actions">
           <button type="button" class="clay-btn ${editMode ? 'clay-btn-mint' : ''}" id="toggle-edit-btn" style="min-height:38px;padding:6px 12px;">
-            ${ICONS.edit} <span>${editMode ? 'Selesai Edit' : 'Edit Manual'}</span>
+            ${ICONS.edit} <span>${editMode ? tx('Selesai Edit', 'Done Editing') : tx('Edit Manual', 'Manual Edit')}</span>
           </button>
           <span class="copy-btn-wrap">
             <button type="button" class="clay-btn" id="copy-btn" style="min-height:38px;padding:6px 12px;">
-              ${isCopied ? `${ICONS.check} <span>Tersalin</span>` : `${ICONS.copy} <span>Copy</span>`}
+              ${isCopied ? `${ICONS.check} <span>${tx('Tersalin', 'Copied')}</span>` : `${ICONS.copy} <span>Copy</span>`}
             </button>
             ${
               isCopied
-                ? '<span class="omamori-toast" role="status"><span class="omamori-toast-cord" aria-hidden="true"></span>Tersalin</span>'
+                ? `<span class="omamori-toast" role="status"><span class="omamori-toast-cord" aria-hidden="true"></span>${tx('Tersalin', 'Copied')}</span>`
                 : ''
             }
           </span>
@@ -831,7 +924,7 @@
         </div>
       </div>
 
-      <span class="sr-only" aria-live="polite">${isCopied ? `Kode ${tabMeta.filename} disalin ke clipboard` : ''}</span>
+      <span class="sr-only" aria-live="polite">${isCopied ? tx(`Kode ${tabMeta.filename} disalin ke clipboard`, `${tabMeta.filename} copied to clipboard`) : ''}</span>
 
       <div class="ema-frame">
         <div class="ema-cord" aria-hidden="true">
@@ -843,15 +936,15 @@
         </div>
         <div class="code-frame">
           <div class="code-bar">
-            <span>${esc(tabMeta.filename)} ${hasManualEdit ? '· Diedit Manual' : ''}</span>
+            <span>${esc(tabMeta.filename)} ${hasManualEdit ? tx('· Diedit Manual', '· Edited Manually') : ''}</span>
             <div style="display:flex;align-items:center;gap:10px;">
-              ${hasManualEdit ? '<button type="button" id="sync-auto-btn" class="out-tab" style="min-height:28px;padding:2px 8px;">Sync Ulang</button>' : ''}
-              <span>${lines.length} baris</span>
+              ${hasManualEdit ? `<button type="button" id="sync-auto-btn" class="out-tab" style="min-height:28px;padding:2px 8px;">${tx('Sync Ulang', 'Re-sync')}</button>` : ''}
+              <span>${lines.length} ${tx('baris', 'lines')}</span>
             </div>
           </div>
           ${
             editMode
-              ? `<textarea id="manual-code-editor" class="code-editor pane-scroll" spellcheck="false" aria-label="Editor manual ${esc(tabMeta.filename)}">${esc(code)}</textarea>`
+              ? `<textarea id="manual-code-editor" class="code-editor pane-scroll" spellcheck="false" aria-label="${tx('Editor manual', 'Manual editor')} ${esc(tabMeta.filename)}">${esc(code)}</textarea>`
               : `<div class="code-scroll pane-scroll">
                   <pre class="code-pre"><code>${lines
                     .map(
@@ -867,7 +960,7 @@
       ${
         credentials.length > 0
           ? `<div class="soft-note" style="margin-top:0;">
-              <strong>Credentials Jenkins dibutuhkan:</strong>
+              <strong>${tx('Credentials Jenkins dibutuhkan:', 'Required Jenkins Credentials:')}</strong>
               ${credentials.map((c) => `<code class="mono">${esc(c.id)}</code>`).join(' · ')}
             </div>`
           : ''
@@ -878,7 +971,10 @@
   // Halaman 4: Split 2 Kolom dengan scroll terpisah & pas di layar
   function renderPage4() {
     const stackLabel = STACK_DEFINITIONS[state.type]?.label || state.type;
-    const levelLabel = LEVEL_PRESETS[state.level]?.label || state.level;
+    const levelLabel =
+      (currentLang === 'en' && LEVEL_EN[state.level]?.label) ||
+      LEVEL_PRESETS[state.level]?.label ||
+      state.level;
 
     return `
       <div class="page-wrap">
@@ -886,19 +982,19 @@
           <div class="p4-bar-left">
             <button type="button" class="clay-btn" data-go-page="3" style="min-height:40px;padding:7px 14px;">
               ${ICONS.arrowLeft}
-              <span>Kembali</span>
+              <span>${tx('Kembali', 'Back')}</span>
             </button>
             <div>
-              <h1 class="p4-title">Pilih Tahap CI/CD &amp; Salin Jenkinsfile</h1>
+              <h1 class="p4-title">${tx('Pilih Tahap CI/CD &amp; Salin Jenkinsfile', 'Configure CI/CD Stages &amp; Copy Jenkinsfile')}</h1>
             </div>
             <span class="page-kicker" style="margin:0;">${esc(stackLabel)} · ${esc(levelLabel)}${isCustomized ? ' (Custom)' : ''}</span>
           </div>
-          <button type="button" class="clay-btn" id="reset-btn" style="min-height:40px;padding:7px 14px;">Reset Default</button>
+          <button type="button" class="clay-btn" id="reset-btn" style="min-height:40px;padding:7px 14px;">${tx('Reset Default', 'Reset Default')}</button>
         </div>
 
         <div class="split-layout">
-          <section class="config-panel pane-scroll ${animatePage ? 'anim-split-left' : ''}" id="left-config-panel" aria-label="Pengaturan pipeline CI/CD">
-            <div class="cat-tabs" role="tablist" aria-label="Kategori konfigurasi">
+          <section class="config-panel pane-scroll ${animatePage ? 'anim-split-left' : ''}" id="left-config-panel" aria-label="${tx('Pengaturan pipeline CI/CD', 'CI/CD pipeline configuration')}">
+            <div class="cat-tabs" role="tablist" aria-label="${tx('Kategori konfigurasi', 'Configuration categories')}">
               ${CONFIG_TABS.map(
                 (tab) => `
                 <button
@@ -909,7 +1005,7 @@
                   data-config-tab="${tab.id}"
                 >
                   ${ICONS[tab.icon] || ''}
-                  <span>${esc(tab.label)}</span>
+                  <span>${esc(currentLang === 'en' && tab.labelEn ? tab.labelEn : tab.label)}</span>
                 </button>`
               ).join('')}
             </div>
@@ -1231,6 +1327,7 @@
       </div>
     `;
 
+    document.documentElement.lang = currentLang;
     document.body.dataset.yaeMounted = '1';
     runYaeTypewriter(shouldAnimateDialog);
 
@@ -1294,6 +1391,19 @@
   }
 
   document.addEventListener('click', (e) => {
+    const langBtn = e.target.closest('[data-lang]');
+    if (langBtn) {
+      const nextLang = langBtn.getAttribute('data-lang') === 'en' ? 'en' : 'id';
+      if (nextLang !== currentLang) {
+        currentLang = nextLang;
+        try {
+          localStorage.setItem('narukami_lang', currentLang);
+        } catch (_) {}
+        renderApp();
+      }
+      return;
+    }
+
     const pageBtn = e.target.closest('[data-go-page]');
     if (pageBtn) {
       animatePage = true;
@@ -1395,7 +1505,7 @@
       const bar = document.querySelector('.code-bar span');
       if (bar) {
         const meta = OUTPUT_TABS.find((t) => t.id === outputTab) || OUTPUT_TABS[0];
-        bar.textContent = `${meta.filename} · Diedit Manual`;
+        bar.textContent = `${meta.filename} ${tx('· Diedit Manual', '· Edited Manually')}`;
       }
       return;
     }
