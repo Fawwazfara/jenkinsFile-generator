@@ -1169,7 +1169,62 @@ textarea {
   color: var(--shrine-text-muted);
 }
 
-/* Page 2 */
+/* Page 2: Yae Miko Advisory Plaque (Calm Editorial List, Distinct from Cards) */
+.advisory-scroll {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--shrine-border-strong);
+  border-left: 3px solid var(--shrine-gold);
+  background: rgba(24, 15, 40, 0.78);
+  box-shadow: var(--shrine-shadow-sm);
+}
+
+.advisory-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.advisory-item + .advisory-item {
+  border-top: 1px dashed rgba(245, 195, 108, 0.22);
+}
+
+.advisory-mark {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--shrine-vermilion-bg);
+  border: 1px solid var(--shrine-vermilion-border);
+  color: var(--shrine-gold);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.advisory-item h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--shrine-washi);
+}
+
+.advisory-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--shrine-text-muted);
+}
+
+/* Page 3: Prerequisites */
 .prereq-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

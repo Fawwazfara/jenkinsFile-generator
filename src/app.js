@@ -203,7 +203,7 @@
   }
 
   function renderHeader() {
-    const steps = [1, 2, 3, 4];
+    const steps = [1, 2, 3, 4, 5];
     const miniToriiSvg =
       '<svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 5.5C8 8 20 8 26 5.5L24.8 8.2C19.4 10 8.6 10 3.2 8.2L2 5.5Z" fill="currentColor"/><rect x="5" y="10.8" width="18" height="2.2" rx="0.8" fill="currentColor"/><path d="M8.5 8.5L7.4 22H10L10.8 8.8Z" fill="currentColor"/><path d="M19.5 8.5L20.6 22H18L17.2 8.8Z" fill="currentColor"/><rect x="13" y="8.4" width="2" height="3" fill="currentColor"/></svg>';
     const shideSvg =
@@ -228,15 +228,15 @@
                 <button type="button" class="lang-btn" data-lang="en" aria-pressed="${currentLang === 'en'}">EN</button>
               </div>
 
-              <div class="progress-box" aria-label="${tx(`Progres bab ${currentPage} dari 4`, `Chapter ${currentPage} of 4 progress`)}">
-                <span class="progress-label">${tx(`Bab ${currentPage} / 4`, `Chapter ${currentPage} / 4`)}</span>
+              <div class="progress-box" aria-label="${tx(`Progres bab ${currentPage} dari 5`, `Chapter ${currentPage} of 5 progress`)}">
+                <span class="progress-label">${tx(`Bab ${currentPage} / 5`, `Chapter ${currentPage} / 5`)}</span>
                 <div
                   class="progress-torii-list"
                   role="progressbar"
                   aria-valuenow="${currentPage}"
                   aria-valuemin="1"
-                  aria-valuemax="4"
-                  aria-label="${tx(`Progres langkah ${currentPage} dari 4`, `Step ${currentPage} of 4 progress`)}"
+                  aria-valuemax="5"
+                  aria-label="${tx(`Progres langkah ${currentPage} dari 5`, `Step ${currentPage} of 5 progress`)}"
                 >
                   ${steps
                     .map((n) => {
@@ -284,7 +284,7 @@
               <span>${tx('Mulai', 'Get Started')}</span>
               ${ICONS.arrowRight}
             </button>
-            <span class="hero-note">${tx('4 langkah singkat · 100% di browser Anda', '4 quick steps · 100% in your browser')}</span>
+            <span class="hero-note">${tx('5 langkah singkat · 100% di browser Anda', '5 quick steps · 100% in your browser')}</span>
           </div>
 
           <div class="hero-features">
@@ -309,7 +309,7 @@
     `;
   }
 
-  // Halaman 2: Prasyarat
+  // Halaman 2: Peringatan & Semangat Belajar dari Yae Miko
   function renderPage2() {
     return `
       <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
@@ -322,7 +322,95 @@
 
         <div class="page-wrap narrow">
           <div class="page-header">
-          <span class="page-kicker">${tx('Langkah 2 dari 4 · Prasyarat', 'Step 2 of 4 · Prerequisites')}</span>
+            <span class="page-kicker">${tx('Langkah 2 dari 5 · Pesan Guuji', 'Step 2 of 5 · Guuji’s Advisory')}</span>
+            <h1 class="page-title">${tx('Sebelum Melangkah, Ada Pesan Penting untukmu', 'Before You Proceed, a Quick Word of Wisdom')}</h1>
+            <p class="page-desc">
+              ${tx(
+                'Catatan jujur sebelum kamu menyalin skrip dan menjalankan pipeline Jenkins di environment milikmu sendiri.',
+                'An honest heads-up before you copy the scripts and run the Jenkins pipeline in your own environment.'
+              )}
+            </p>
+          </div>
+
+          ${renderYaeStoryBox({
+            image: 'yae3',
+            speaker: 'Yae Miko',
+            role: tx('Peringatan Kecil dari Kuil', 'A Little Shrine Warning'),
+            text: tx(
+              'Fufu~ Jangan buru-buru dulu, kecilku. Perlu kubisikkan satu hal: semua konfigurasi di web ini lahir dari hasil utak-atik di laptop pribadi. Jadi saat kamu mengikuti langkah-langkahnya atau menyalin kodenya nanti, kemungkinan besar kamu akan bertemu banyak error — entah dari environment lokal, versi tool, izin Docker, atau hal tak terduga lainnya. Tapi jangan menyerah, ya! Justru dari banyaknya error yang kita hadapi itulah kita belajar, memahami cara kerjanya, dan bertumbuh menjadi lebih tangguh.',
+              'Fufu~ Don’t rush ahead just yet, little one. Let me whisper a little warning: everything in this generator was forged from tinkering on a personal laptop. So when you follow these steps or copy-paste the code, you will likely run into quite a few errors — whether from your local environment, tool versions, Docker permissions, or other surprises. Still, never give up! It is precisely through the many errors we face that we learn, truly understand how things work, and grow stronger.'
+            ),
+            alt: tx('Yae Miko memberi peringatan ramah', 'Yae Miko giving a friendly warning'),
+          })}
+
+          <div class="advisory-scroll" role="note" aria-label="${tx('Catatan mental sebelum mulai', 'Mindset notes before starting')}">
+            <div class="advisory-item">
+              <span class="advisory-mark" aria-hidden="true">壱</span>
+              <div>
+                <h2>${tx('Hasil Utak-Atik Laptop Pribadi', 'Built from Personal Laptop Tinkering')}</h2>
+                <p>
+                  ${tx(
+                    'Pengaturan Jenkins, agent Docker, path, maupun credential di mesinmu bisa berbeda. Wajar jika perlu sedikit penyesuaian.',
+                    'Jenkins setup, Docker agents, paths, and credentials on your machine may differ. Needing tweaks along the way is completely normal.'
+                  )}
+                </p>
+              </div>
+            </div>
+            <div class="advisory-item">
+              <span class="advisory-mark" aria-hidden="true">弐</span>
+              <div>
+                <h2>${tx('Copy-Paste Itu Titik Awal, Bukan Akhir', 'Copy-Paste Is a Starting Point, Not the Finish Line')}</h2>
+                <p>
+                  ${tx(
+                    'Jika build gagal atau merah di tengah jalan, cek log console Jenkins dan sesuaikan dengan kondisi environment lokal atau servermu.',
+                    'If a build turns red mid-run, inspect the Jenkins console output and adapt the config to match your local or server environment.'
+                  )}
+                </p>
+              </div>
+            </div>
+            <div class="advisory-item">
+              <span class="advisory-mark" aria-hidden="true">参</span>
+              <div>
+                <h2>${tx('Setiap Error Adalah Pelajaran Berharga', 'Every Error Is a Valuable Lesson')}</h2>
+                <p>
+                  ${tx(
+                    'Jangan takut gagal. Dari setiap error yang berhasil kamu pecahkan, di situlah skill DevOps dan pemahamanmu bertumbuh.',
+                    'Don’t fear failure. Every error you debug and conquer is where your DevOps intuition and real understanding grow.'
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="clay-btn" data-go-page="1">
+              ${ICONS.arrowLeft}
+              <span>${tx('Kembali', 'Back')}</span>
+            </button>
+            <button type="button" class="clay-btn clay-btn-primary" data-go-page="3">
+              <span>${tx('Siap Belajar &amp; Lanjut ke Prasyarat', 'Ready to Learn &amp; Continue')}</span>
+              ${ICONS.arrowRight}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Halaman 3: Prasyarat
+  function renderPage3() {
+    return `
+      <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
+        <div class="page-back-row">
+          <button type="button" class="clay-btn topbar-back-btn" data-go-page="2">
+            ${ICONS.arrowLeft}
+            <span>${tx('Kembali', 'Back')}</span>
+          </button>
+        </div>
+
+        <div class="page-wrap narrow">
+          <div class="page-header">
+          <span class="page-kicker">${tx('Langkah 3 dari 5 · Prasyarat', 'Step 3 of 5 · Prerequisites')}</span>
           <h1 class="page-title">${tx('Persiapkan Jenkins Anda Terlebih Dahulu', 'Prepare Your Jenkins Server First')}</h1>
           <p class="page-desc">
             ${tx(
@@ -410,17 +498,17 @@
             <div class="kv-clay">
               <span>${tx('Nama File', 'Filename')}</span><strong>Jenkinsfile</strong>
               <span>${tx('Lokasi', 'Location')}</span><strong>Root Repository</strong>
-              <span>${tx('Isi Skrip', 'Script Content')}</span><strong>${tx('Di-generate di Langkah 4', 'Generated in Step 4')}</strong>
+              <span>${tx('Isi Skrip', 'Script Content')}</span><strong>${tx('Di-generate di Langkah 5', 'Generated in Step 5')}</strong>
             </div>
           </article>
         </div>
 
         <div class="wizard-nav">
-          <button type="button" class="clay-btn" data-go-page="1">
+          <button type="button" class="clay-btn" data-go-page="2">
             ${ICONS.arrowLeft}
             <span>${tx('Kembali', 'Back')}</span>
           </button>
-          <button type="button" class="clay-btn clay-btn-primary" data-go-page="3">
+          <button type="button" class="clay-btn clay-btn-primary" data-go-page="4">
             <span>${tx('Lanjut: Pilih Stack', 'Next: Choose Stack')}</span>
             ${ICONS.arrowRight}
           </button>
@@ -430,12 +518,12 @@
     `;
   }
 
-  // Halaman 3: Pilih Stack & Skala Project
-  function renderPage3() {
+  // Halaman 4: Pilih Stack & Skala Project
+  function renderPage4() {
     return `
       <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
         <div class="page-back-row">
-          <button type="button" class="clay-btn topbar-back-btn" data-go-page="2">
+          <button type="button" class="clay-btn topbar-back-btn" data-go-page="3">
             ${ICONS.arrowLeft}
             <span>${tx('Kembali', 'Back')}</span>
           </button>
@@ -443,7 +531,7 @@
 
         <div class="page-wrap narrow">
           <div class="page-header">
-          <span class="page-kicker">${tx('Langkah 3 dari 4 · Profil Proyek', 'Step 3 of 4 · Project Profile')}</span>
+          <span class="page-kicker">${tx('Langkah 4 dari 5 · Profil Proyek', 'Step 4 of 5 · Project Profile')}</span>
           <h1 class="page-title">${tx('Pilih Stack &amp; Skala Project Anda', 'Choose Your Stack &amp; Project Scale')}</h1>
           <p class="page-desc">
             ${tx(
@@ -541,11 +629,11 @@
         </div>
 
         <div class="wizard-nav">
-          <button type="button" class="clay-btn" data-go-page="2">
+          <button type="button" class="clay-btn" data-go-page="3">
             ${ICONS.arrowLeft}
             <span>${tx('Kembali', 'Back')}</span>
           </button>
-          <button type="button" class="clay-btn clay-btn-primary" data-go-page="4">
+          <button type="button" class="clay-btn clay-btn-primary" data-go-page="5">
             <span>${tx('Lanjut: Pilih CI/CD &amp; Generate', 'Next: Configure CI/CD &amp; Generate')}</span>
             ${ICONS.arrowRight}
           </button>
@@ -968,8 +1056,8 @@
     `;
   }
 
-  // Halaman 4: Split 2 Kolom dengan scroll terpisah & pas di layar
-  function renderPage4() {
+  // Halaman 5: Split 2 Kolom dengan scroll terpisah & pas di layar
+  function renderPage5() {
     const stackLabel = STACK_DEFINITIONS[state.type]?.label || state.type;
     const levelLabel =
       (currentLang === 'en' && LEVEL_EN[state.level]?.label) ||
@@ -980,7 +1068,7 @@
       <div class="page-wrap">
         <div class="p4-bar">
           <div class="p4-bar-left">
-            <button type="button" class="clay-btn" data-go-page="3" style="min-height:40px;padding:7px 14px;">
+            <button type="button" class="clay-btn" data-go-page="4" style="min-height:40px;padding:7px 14px;">
               ${ICONS.arrowLeft}
               <span>${tx('Kembali', 'Back')}</span>
             </button>
@@ -1022,7 +1110,7 @@
   }
 
   function renderShrineBackdrop() {
-    const isCalm = currentPage === 4 || currentPage === 6;
+    const isCalm = currentPage === 5 || currentPage === 6;
     const petalSvg =
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2C15.8 5.8 19.6 10.6 17.8 16.4C16.6 20.1 13.7 21.4 12 18.6C10.3 21.4 7.4 20.1 6.2 16.4C4.4 10.6 8.2 5.8 12 2.2Z"/></svg>';
 
@@ -1305,7 +1393,8 @@
     if (currentPage === 1) pageHtml = renderPage1();
     else if (currentPage === 2) pageHtml = renderPage2();
     else if (currentPage === 3) pageHtml = renderPage3();
-    else pageHtml = renderPage4();
+    else if (currentPage === 4) pageHtml = renderPage4();
+    else pageHtml = renderPage5();
 
     animatePage = false;
     animateTab = false;
