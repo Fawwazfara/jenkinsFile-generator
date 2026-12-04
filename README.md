@@ -1,27 +1,73 @@
 # Self-Service Jenkinsfile Generator
 
-Aplikasi web statis **zero-dependency** (tanpa backend dan tanpa `npm install`) dengan antarmuka wizard 4 langkah bergaya **Claymorphism** untuk menghasilkan `Jenkinsfile` siap pakai berbasis Jenkins Shared Library (`../shared-library`).
+A **zero-dependency, 100% client-side** web tool (Vanilla JS, HTML, CSS — no framework, no `npm install`, no build step) for generating production-ready `Jenkinsfile` configurations backed by a **Jenkins Shared Library**.
 
-## Alur 4 Halaman Wizard
+Built to eliminate Groovy DSL boilerplate for engineering teams using [`shared-library-jenkins`](https://github.com/Fawwazfara/shared-library-jenkins).
 
-1. **Halaman 1 — Landing Page**: Penjelasan singkat tujuan aplikasi dan tombol **Mulai**.
-2. **Halaman 2 — Prasyarat Jenkins**: Panduan mendaftarkan repo ke *Global Pipeline Libraries*, prasyarat agent Docker (`HOST_JENKINS_HOME`), dan penyiapan `Jenkinsfile` di root project.
-3. **Halaman 3 — Pilih Stack & Skala Project**: Pilih stack (**Laravel / PHP**, **Node.js**, atau **Go**) serta rekomendasi skala (**Sederhana / MVP**, **Menengah / Tim**, atau **Skala Besar / Enterprise**).
-4. **Halaman 4 — Konfigurator & Live Output (Split 2 Kolom)**:
-   - **Kiri**: Tab konfigurasi yang ringkas dan lega (`Dasar & Test`, `Keamanan`, `Docker & Trivy`, `Deploy & Notif`).
-   - **Kanan**: Live `Jenkinsfile` (Ringkas / Modular), template `Dockerfile` & `gitleaks.toml`, stage flow, serta tombol **Copy** & **Download**.
+---
 
-## Cara Menjalankan (Tanpa `npm install`)
+## Key Capabilities
 
-1. **Via server lokal (direkomendasikan):**
+- **Multi-Stack Support**
+  - **Laravel / PHP**: Composer, Laravel Pint, PHPStan (`staticAnalysis`), Artisan/PHPUnit tests, and optional Vite/Node asset builds (`withNode`).
+  - **Node.js (NestJS / Express)**: `npm`, `yarn`, or `pnpm` support, lint, TypeScript/production build, and unit tests.
+  - **Go (Fiber)**: `golangci-lint`, `go test -race` with coverage archival, and static binary compilation (`go build`).
+- **Scale Presets**
+  - **Simple / MVP**: Fast CI focused on linting, unit tests, and non-blocking secret/dependency checks.
+  - **Team / Standard**: Adds strict Gitleaks gates, production builds, and Docker Build & Push (`ghcr.io` / `docker.io`).
+  - **Large Scale / Enterprise**: Full DevSecOps pipeline with strict dependency audits, Hadolint Dockerfile linting, Trivy FS & Container Image Critical CVE gates, Docker Buildx multi-arch (`linux/amd64,linux/arm64`), and build notifications.
+- **Multiple Output Formats**
+  - **Concise `Jenkinsfile`** (single `pipeline { ... }` library call) & **Modular `Jenkinsfile`** (explicit `stage(...)` blocks).
+  - Multi-stage **`Dockerfile`** templates per stack and bundled **`gitleaks.toml`** allowlist template.
+  - Live pipeline stage flow visualizer, validation warnings, required Jenkins credentials summary, inline manual editor with one-click re-sync, copy, and file download.
+- **UX & Accessibility**
+  - Bilingual interface (**English** & **Indonesian**) via the header `EN | ID` switch.
+  - Guided setup flow with prerequisites check or **one-click direct access** to the split-pane generator.
+  - Responsive layout (`360px` to desktop) with WCAG AA contrast and `prefers-reduced-motion` support.
+
+---
+
+## Related Repository
+
+This generator targets the Groovy Shared Library hosted at:
+- **Shared Library Repo:** [Fawwazfara/shared-library-jenkins](https://github.com/Fawwazfara/shared-library-jenkins)
+
+---
+
+## Project Structure
+
+```text
+jenkinsfile-generator/
+├── index.html                  # App entry point (Google Fonts + deferred scripts)
+├── styles.css                  # Dual-theme styling (Professional UI + hidden Shrine mode)
+└── src/
+    ├── app.js                  # UI rendering, bilingual copy (ID/EN), and DOM events
+    ├── data/
+    │   ├── presets.js          # Stack definitions and MVP / Standard / Enterprise presets
+    │   └── templates.js        # Multi-stage Dockerfile & gitleaks.toml templates
+    └── utils/
+        └── jenkinsGenerator.js # Pure Groovy Jenkinsfile, flow, credentials, & validator logic
+```
+
+---
+
+## Running Locally (Zero Build Step)
+
+### Option 1: Local Static Server (Recommended)
 
 ```bash
-cd jenkinsfile-generator
 python3 -m http.server 4173
 ```
 
-Lalu buka `http://localhost:4173` di browser.
+Open `http://localhost:4173` in your browser.
 
-2. **Atau langsung buka file:**
+### Option 2: Direct File
 
-Klik dua kali [index.html](file:///home/phaethon/Documents/kumpulan%20web/CI-CD/jenkinsfile-generator/index.html) langsung di browser.
+Open `index.html` directly in any modern browser.
+
+---
+
+## Notes
+
+- All generation happens locally in the browser; no credentials or pipeline data leave your device.
+- Includes an optional hidden Easter-egg theme (*Grand Narukami Shrine*, fan-made and non-commercial, not affiliated with or endorsed by HoYoverse), accessible via `?mode=shrine` or the subtle `✦` trigger in the footer.
