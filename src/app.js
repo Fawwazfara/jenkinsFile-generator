@@ -85,6 +85,21 @@
     },
   };
 
+  let uiTheme = 'pro';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramMode = params.get('mode') || params.get('theme');
+    if (paramMode === 'shrine' || paramMode === 'pro') {
+      uiTheme = paramMode;
+    } else if (localStorage.getItem('jenkins_ui_theme') === 'shrine') {
+      uiTheme = 'shrine';
+    }
+  } catch (_) {}
+
+  function isShrineMode() {
+    return uiTheme === 'shrine';
+  }
+
   let currentLang = 'id';
   try {
     if (localStorage.getItem('narukami_lang') === 'en') currentLang = 'en';
@@ -141,7 +156,7 @@
       >
         <div>
           <div class="toggle-title">
-            <span class="gohei-indicator" aria-hidden="true">${ICONS.gohei}</span>
+            ${isShrineMode() ? `<span class="gohei-indicator" aria-hidden="true">${ICONS.gohei}</span>` : ''}
             <span>${esc(label)}</span>
             ${badge ? `<span class="pill-tag ${badgeTone === 'danger' ? 'danger' : ''}">${esc(badge)}</span>` : ''}
           </div>
@@ -203,21 +218,61 @@
   }
 
   function renderHeader() {
-    const steps = [1, 2, 3, 4, 5];
+    const shrine = isShrineMode();
+    const total = shrine ? 5 : 4;
+    const steps = Array.from({ length: total }, (_, idx) => idx + 1);
     const miniToriiSvg =
       '<svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 5.5C8 8 20 8 26 5.5L24.8 8.2C19.4 10 8.6 10 3.2 8.2L2 5.5Z" fill="currentColor"/><rect x="5" y="10.8" width="18" height="2.2" rx="0.8" fill="currentColor"/><path d="M8.5 8.5L7.4 22H10L10.8 8.8Z" fill="currentColor"/><path d="M19.5 8.5L20.6 22H18L17.2 8.8Z" fill="currentColor"/><rect x="13" y="8.4" width="2" height="3" fill="currentColor"/></svg>';
     const shideSvg =
       '<svg viewBox="0 0 18 32" fill="none" aria-hidden="true"><path d="M9 0L14 7L6 13L13 20L5 27L9 32L3 26L10 20L3 13L11 7L7 0H9Z" fill="currentColor"/></svg>';
-    const shideItems = Array.from({ length: 7 }, (_, i) => `<span class="shide-paper s${i + 1}">${shideSvg}</span>`).join('');
+    const shideItems = shrine
+      ? Array.from({ length: 7 }, (_, i) => `<span class="shide-paper s${i + 1}">${shideSvg}</span>`).join('')
+      : '';
+
+    const progressIndicator = shrine
+      ? `
+        <div
+          class="progress-torii-list"
+          role="progressbar"
+          aria-valuenow="${currentPage}"
+          aria-valuemin="1"
+          aria-valuemax="${total}"
+          aria-label="${tx(`Progres langkah ${currentPage} dari ${total}`, `Step ${currentPage} of ${total} progress`)}"
+        >
+          ${steps
+            .map((n) => {
+              const cls = n < currentPage ? 'done' : n === currentPage ? 'current' : 'upcoming';
+              return `<span class="torii-step ${cls}" aria-hidden="true">${miniToriiSvg}</span>`;
+            })
+            .join('')}
+        </div>
+      `
+      : `
+        <div
+          class="pro-progress-steps"
+          role="progressbar"
+          aria-valuenow="${currentPage}"
+          aria-valuemin="1"
+          aria-valuemax="${total}"
+          aria-label="${tx(`Progres langkah ${currentPage} dari ${total}`, `Step ${currentPage} of ${total} progress`)}"
+        >
+          ${steps
+            .map((n) => {
+              const cls = n < currentPage ? 'done' : n === currentPage ? 'current' : '';
+              return `<span class="pro-progress-node ${cls}" aria-hidden="true"></span>`;
+            })
+            .join('')}
+        </div>
+      `;
 
     return `
       <header class="topbar">
         <div class="container">
           <div class="topbar-inner">
             <div class="brand">
-              <span class="brand-icon" aria-hidden="true">${ICONS.torii}</span>
+              <span class="brand-icon" aria-hidden="true">${shrine ? ICONS.torii : ICONS.terminal}</span>
               <span class="brand-text">
-                <span class="brand-name">Narukami Jenkinsfile</span>
+                <span class="brand-name">${shrine ? 'Narukami Jenkinsfile' : 'Jenkinsfile Generator'}</span>
                 <span class="brand-sub">Self-Service CI/CD · shared-library@main</span>
               </span>
             </div>
@@ -228,34 +283,107 @@
                 <button type="button" class="lang-btn" data-lang="en" aria-pressed="${currentLang === 'en'}">EN</button>
               </div>
 
-              <div class="progress-box" aria-label="${tx(`Progres bab ${currentPage} dari 5`, `Chapter ${currentPage} of 5 progress`)}">
-                <span class="progress-label">${tx(`Bab ${currentPage} / 5`, `Chapter ${currentPage} / 5`)}</span>
-                <div
-                  class="progress-torii-list"
-                  role="progressbar"
-                  aria-valuenow="${currentPage}"
-                  aria-valuemin="1"
-                  aria-valuemax="5"
-                  aria-label="${tx(`Progres langkah ${currentPage} dari 5`, `Step ${currentPage} of 5 progress`)}"
-                >
-                  ${steps
-                    .map((n) => {
-                      const cls = n < currentPage ? 'done' : n === currentPage ? 'current' : 'upcoming';
-                      return `<span class="torii-step ${cls}" aria-hidden="true">${miniToriiSvg}</span>`;
-                    })
-                    .join('')}
-                </div>
+              <div class="progress-box" aria-label="${tx(`Progres langkah ${currentPage} dari ${total}`, `Step ${currentPage} of ${total} progress`)}">
+                <span class="progress-label">${
+                  shrine
+                    ? tx(`Bab ${currentPage} / ${total}`, `Chapter ${currentPage} / ${total}`)
+                    : tx(`Langkah ${currentPage} / ${total}`, `Step ${currentPage} / ${total}`)
+                }</span>
+                ${progressIndicator}
               </div>
             </div>
           </div>
         </div>
-        <div class="shide-strip" aria-hidden="true">${shideItems}</div>
+        ${shrine ? `<div class="shide-strip" aria-hidden="true">${shideItems}</div>` : ''}
       </header>
     `;
   }
 
   // Halaman 1: Landing Page
   function renderPage1() {
+    const shrine = isShrineMode();
+    const generatorPage = shrine ? 5 : 4;
+    const totalSteps = shrine ? 5 : 4;
+
+    if (!shrine) {
+      const previewFlow = getPipelineFlowSteps(state);
+      const previewCodeLines = generateSimpleJenkinsfile(state).split('\n').slice(0, 14);
+      const stackLabel = STACK_DEFINITIONS[state.type]?.shortLabel || state.type;
+
+      return `
+        <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
+          <section class="pro-hero-split">
+            <div class="pro-hero-copy">
+              <p class="pro-hero-eyebrow">shared-library@main · Groovy Pipeline DSL</p>
+              <h1 class="pro-hero-title">${tx(
+                'Generator Jenkinsfile untuk tim multi-stack',
+                'Jenkinsfile generator for multi-stack teams'
+              )}</h1>
+              <p class="pro-hero-subtitle">
+                ${tx(
+                  'Susun konfigurasi <code class="mono">Jenkins Shared Library</code> tanpa menghafal sintaks Groovy. Pilih stack, atur gate keamanan, lalu salin skrip siap pakai untuk Laravel, Node.js, atau Go.',
+                  'Configure <code class="mono">Jenkins Shared Library</code> pipelines without memorizing Groovy syntax. Pick a stack, toggle security gates, and export ready-to-run CI/CD scripts for Laravel, Node.js, or Go.'
+                )}
+              </p>
+
+              <div class="pro-hero-actions">
+                <button type="button" class="clay-btn clay-btn-primary clay-btn-lg" data-go-page="2">
+                  <span>${tx('Mulai Panduan', 'Start Guided Setup')}</span>
+                  ${ICONS.arrowRight}
+                </button>
+                <button type="button" class="clay-btn clay-btn-lg hero-direct-btn" data-go-page="${generatorPage}">
+                  <span>${tx('Langsung ke Generator', 'Open Generator')}</span>
+                </button>
+              </div>
+
+              <dl class="pro-hero-facts">
+                <div>
+                  <dt>${tx('Stack', 'Stacks')}</dt>
+                  <dd>Laravel, Node.js, Go</dd>
+                </div>
+                <div>
+                  <dt>${tx('Keamanan', 'Security')}</dt>
+                  <dd>Gitleaks, Audit, Trivy</dd>
+                </div>
+                <div>
+                  <dt>${tx('Ekspor', 'Output')}</dt>
+                  <dd>Simple &amp; Modular DSL</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="pro-hero-visual" aria-label="${tx('Pratinjau langsung Jenkinsfile', 'Live Jenkinsfile preview')}">
+              <div class="pro-preview-window">
+                <div class="pro-preview-top">
+                  <span class="pro-preview-file">Jenkinsfile · ${esc(stackLabel)}</span>
+                  <span class="pro-preview-meta">${tx('Pratinjau langsung', 'Live preview')}</span>
+                </div>
+                <div class="pro-preview-rail" aria-hidden="true">
+                  ${previewFlow
+                    .filter((s) => s.active)
+                    .map(
+                      (s) =>
+                        `<span class="pro-rail-step ${s.gate ? 'gate' : ''}"><span class="pro-rail-dot"></span>${esc(s.label)}</span>`
+                    )
+                    .join('')}
+                </div>
+                <div class="code-frame pro-preview-code">
+                  <div class="code-scroll">
+                    <pre class="code-pre"><code>${previewCodeLines
+                      .map(
+                        (line, i) =>
+                          `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-txt">${esc(line || ' ')}</span></div>`
+                      )
+                      .join('')}</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
     return `
       <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
         <section class="hero-clay">
@@ -280,11 +408,17 @@
           })}
 
           <div class="hero-cta-wrap">
-            <button type="button" class="clay-btn clay-btn-primary clay-btn-lg" data-go-page="2">
-              <span>${tx('Mulai', 'Get Started')}</span>
-              ${ICONS.arrowRight}
-            </button>
-            <span class="hero-note">${tx('5 langkah singkat · 100% di browser Anda', '5 quick steps · 100% in your browser')}</span>
+            <div class="hero-cta-row">
+              <button type="button" class="clay-btn clay-btn-primary clay-btn-lg" data-go-page="2">
+                <span>${tx('Mulai', 'Get Started')}</span>
+                ${ICONS.arrowRight}
+              </button>
+              <button type="button" class="clay-btn clay-btn-lg hero-direct-btn" data-go-page="${generatorPage}">
+                ${ICONS.terminal}
+                <span>${tx('Langsung ke Generator', 'Open Generator Directly')}</span>
+              </button>
+            </div>
+            <span class="hero-note">${tx(`${totalSteps} langkah singkat atau langsung lompat ke generator · 100% di browser Anda`, `${totalSteps} quick steps or jump straight to the generator · 100% client-side`)}</span>
           </div>
 
           <div class="hero-features">
@@ -309,8 +443,8 @@
     `;
   }
 
-  // Halaman 2: Peringatan & Semangat Belajar dari Yae Miko
-  function renderPage2() {
+  // Halaman 2 (Shrine Only): Peringatan & Semangat Belajar dari Yae Miko
+  function renderShrineAdvisoryPage() {
     return `
       <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
         <div class="page-back-row">
@@ -397,12 +531,18 @@
     `;
   }
 
-  // Halaman 3: Prasyarat
-  function renderPage3() {
+  // Halaman Prasyarat (Step 2 di Pro, Step 3 di Shrine)
+  function renderPrerequisitesPage() {
+    const shrine = isShrineMode();
+    const stepNum = shrine ? 3 : 2;
+    const totalSteps = shrine ? 5 : 4;
+    const backPage = stepNum - 1;
+    const nextPage = stepNum + 1;
+
     return `
       <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
         <div class="page-back-row">
-          <button type="button" class="clay-btn topbar-back-btn" data-go-page="2">
+          <button type="button" class="clay-btn topbar-back-btn" data-go-page="${backPage}">
             ${ICONS.arrowLeft}
             <span>${tx('Kembali', 'Back')}</span>
           </button>
@@ -410,7 +550,7 @@
 
         <div class="page-wrap narrow">
           <div class="page-header">
-          <span class="page-kicker">${tx('Langkah 3 dari 5 · Prasyarat', 'Step 3 of 5 · Prerequisites')}</span>
+          <span class="page-kicker">${tx(`Langkah ${stepNum} dari ${totalSteps} · Prasyarat`, `Step ${stepNum} of ${totalSteps} · Prerequisites`)}</span>
           <h1 class="page-title">${tx('Persiapkan Jenkins Anda Terlebih Dahulu', 'Prepare Your Jenkins Server First')}</h1>
           <p class="page-desc">
             ${tx(
@@ -420,16 +560,20 @@
           </p>
         </div>
 
-        ${renderYaeStoryBox({
-          image: 'yae2',
-          speaker: 'Yae Miko',
-          role: tx('Catatan Persiapan Kuil', 'Shrine Preparation Notes'),
-          text: tx(
-            'Ritual yang baik selalu dimulai dengan persiapan yang teliti. Tandai ketiga prasyarat di bawah bila server Jenkins-mu sudah siap.',
-            'Every proper ritual begins with careful preparation. Mark each prerequisite below once your Jenkins server is ready.'
-          ),
-          alt: tx('Yae Miko memeriksa prasyarat', 'Yae Miko checking prerequisites'),
-        })}
+        ${
+          shrine
+            ? renderYaeStoryBox({
+                image: 'yae2',
+                speaker: 'Yae Miko',
+                role: tx('Catatan Persiapan Kuil', 'Shrine Preparation Notes'),
+                text: tx(
+                  'Ritual yang baik selalu dimulai dengan persiapan yang teliti. Tandai ketiga prasyarat di bawah bila server Jenkins-mu sudah siap.',
+                  'Every proper ritual begins with careful preparation. Mark each prerequisite below once your Jenkins server is ready.'
+                ),
+                alt: tx('Yae Miko memeriksa prasyarat', 'Yae Miko checking prerequisites'),
+              })
+            : ''
+        }
 
         <div class="prereq-grid">
           <article class="prereq-card">
@@ -498,17 +642,17 @@
             <div class="kv-clay">
               <span>${tx('Nama File', 'Filename')}</span><strong>Jenkinsfile</strong>
               <span>${tx('Lokasi', 'Location')}</span><strong>Root Repository</strong>
-              <span>${tx('Isi Skrip', 'Script Content')}</span><strong>${tx('Di-generate di Langkah 5', 'Generated in Step 5')}</strong>
+              <span>${tx('Isi Skrip', 'Script Content')}</span><strong>${tx(`Di-generate di Langkah ${totalSteps}`, `Generated in Step ${totalSteps}`)}</strong>
             </div>
           </article>
         </div>
 
         <div class="wizard-nav">
-          <button type="button" class="clay-btn" data-go-page="2">
+          <button type="button" class="clay-btn" data-go-page="${backPage}">
             ${ICONS.arrowLeft}
             <span>${tx('Kembali', 'Back')}</span>
           </button>
-          <button type="button" class="clay-btn clay-btn-primary" data-go-page="4">
+          <button type="button" class="clay-btn clay-btn-primary" data-go-page="${nextPage}">
             <span>${tx('Lanjut: Pilih Stack', 'Next: Choose Stack')}</span>
             ${ICONS.arrowRight}
           </button>
@@ -518,40 +662,16 @@
     `;
   }
 
-  // Halaman 4: Pilih Stack & Skala Project
-  function renderPage4() {
-    return `
-      <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
-        <div class="page-back-row">
-          <button type="button" class="clay-btn topbar-back-btn" data-go-page="3">
-            ${ICONS.arrowLeft}
-            <span>${tx('Kembali', 'Back')}</span>
-          </button>
-        </div>
+  // Halaman Pilih Stack & Skala Project (Step 3 di Pro, Step 4 di Shrine)
+  function renderProfilePage() {
+    const shrine = isShrineMode();
+    const stepNum = shrine ? 4 : 3;
+    const totalSteps = shrine ? 5 : 4;
+    const backPage = stepNum - 1;
+    const nextPage = stepNum + 1;
 
-        <div class="page-wrap narrow">
-          <div class="page-header">
-          <span class="page-kicker">${tx('Langkah 4 dari 5 · Profil Proyek', 'Step 4 of 5 · Project Profile')}</span>
-          <h1 class="page-title">${tx('Pilih Stack &amp; Skala Project Anda', 'Choose Your Stack &amp; Project Scale')}</h1>
-          <p class="page-desc">
-            ${tx(
-              'Pilihan stack menentukan runner dan tool build, sedangkan skala project mengisi rekomendasi tahap CI/CD secara otomatis.',
-              'Your stack determines the container runner and build tools, while project scale pre-fills recommended CI/CD stages automatically.'
-            )}
-          </p>
-        </div>
-
-        ${renderYaeStoryBox({
-          image: 'yae1',
-          speaker: 'Yae Miko',
-          role: tx('Pemilihan Gulungan', 'Scroll Selection'),
-          text: tx(
-            'Pilih stack utama dan skala proyekmu. Aku sudah menyiapkan preset dari MVP kilat hingga gerbang DevSecOps penuh.',
-            'Choose your main stack and project scale. I have prepared presets ranging from a swift MVP to a full DevSecOps gate.'
-          ),
-          alt: tx('Yae Miko memegang kartu preset', 'Yae Miko holding preset cards'),
-        })}
-
+    const stackSection = shrine
+      ? `
         <div class="step3-section">
           <h2 class="section-label">${tx('1. Stack Aplikasi Utama · Jimat Omamori', '1. Primary Application Stack · Omamori Charm')}</h2>
           <div class="omamori-grid">
@@ -577,14 +697,32 @@
               })
               .join('')}
           </div>
-          <div class="soft-note">
-            ${tx(
-              '<strong>Project gabungan / monorepo?</strong> Untuk Laravel + frontend Vite/Node, pilih <strong>Laravel</strong> (opsi <code class="mono">withNode</code> tersedia di langkah berikut). Untuk monorepo multi-service, Anda bisa mengatur <code class="mono">workDir</code> per service pada halaman generator.',
-              '<strong>Fullstack / monorepo project?</strong> For Laravel + Vite/Node frontend, choose <strong>Laravel</strong> (the <code class="mono">withNode</code> option is available in the next step). For multi-service monorepos, set <code class="mono">workDir</code> per service on the generator page.'
-            )}
+      `
+      : `
+        <div class="step3-section">
+          <h2 class="section-label">${tx('1. Stack Aplikasi Utama', '1. Primary Application Stack')}</h2>
+          <div class="grid-3">
+            ${Object.values(STACK_DEFINITIONS)
+              .map((s) => {
+                const tagline = currentLang === 'en' && STACK_EN[s.id] ? STACK_EN[s.id].tagline : s.tagline;
+                return `
+              <button type="button" class="select-card" data-stack="${s.id}" aria-pressed="${state.type === s.id}">
+                <div class="select-card-head">
+                  <span class="select-icon">${ICONS.boxes}</span>
+                  ${state.type === s.id ? `<span class="select-check" aria-hidden="true">${ICONS.check}</span>` : ''}
+                </div>
+                <div>
+                  <h3 class="select-title">${esc(s.label)}</h3>
+                  <p class="select-desc">${esc(tagline)}</p>
+                </div>
+              </button>`;
+              })
+              .join('')}
           </div>
-        </div>
+      `;
 
+    const levelSection = shrine
+      ? `
         <div class="step3-section">
           <h2 class="section-label">${tx('2. Rekomendasi Skala Project · Omikuji', '2. Recommended Project Scale · Omikuji')}</h2>
           <div class="omikuji-grid">
@@ -627,13 +765,99 @@
               .join('')}
           </div>
         </div>
+      `
+      : `
+        <div class="step3-section">
+          <h2 class="section-label">${tx('2. Rekomendasi Skala Project', '2. Recommended Project Scale')}</h2>
+          <div class="grid-3">
+            ${Object.values(LEVEL_PRESETS)
+              .map((p) => {
+                const enPreset = currentLang === 'en' ? LEVEL_EN[p.id] : null;
+                const pLabel = enPreset ? enPreset.label : p.label;
+                const pBadge = enPreset ? enPreset.badge : p.badge;
+                const pDesc = enPreset ? enPreset.description : p.description;
+                const pHighlights = enPreset ? enPreset.highlights : p.highlights || [];
+                return `
+              <div class="pro-preset-slot">
+                <button type="button" class="select-card" data-level="${p.id}" aria-pressed="${state.level === p.id}">
+                  <div class="select-card-head">
+                    <span class="level-badge">${esc(pBadge)}</span>
+                    ${state.level === p.id ? `<span class="select-check" aria-hidden="true">${ICONS.check}</span>` : ''}
+                  </div>
+                  <div>
+                    <h3 class="select-title">${esc(pLabel)}</h3>
+                    <p class="select-desc">${esc(pDesc)}</p>
+                  </div>
+                </button>
+                <details class="omikuji-info-drawer pro-info-drawer">
+                  <summary class="omikuji-info-btn" data-info-preset="${p.id}" aria-label="${tx('Penjelasan', 'Details')} ${esc(pLabel)}">i</summary>
+                  <div class="omikuji-drawer-body">
+                    <strong>${esc(pLabel)}</strong>
+                    <ul>
+                      ${pHighlights.map((h) => `<li>${esc(h)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </details>
+              </div>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
 
-        <div class="wizard-nav">
-          <button type="button" class="clay-btn" data-go-page="3">
+    return `
+      <div class="page-wrap ${animatePage ? 'anim-box-open' : ''}">
+        <div class="page-back-row">
+          <button type="button" class="clay-btn topbar-back-btn" data-go-page="${backPage}">
             ${ICONS.arrowLeft}
             <span>${tx('Kembali', 'Back')}</span>
           </button>
-          <button type="button" class="clay-btn clay-btn-primary" data-go-page="5">
+        </div>
+
+        <div class="page-wrap narrow">
+          <div class="page-header">
+          <span class="page-kicker">${tx(`Langkah ${stepNum} dari ${totalSteps} · Profil Proyek`, `Step ${stepNum} of ${totalSteps} · Project Profile`)}</span>
+          <h1 class="page-title">${tx('Pilih Stack &amp; Skala Project Anda', 'Choose Your Stack &amp; Project Scale')}</h1>
+          <p class="page-desc">
+            ${tx(
+              'Pilihan stack menentukan runner dan tool build, sedangkan skala project mengisi rekomendasi tahap CI/CD secara otomatis.',
+              'Your stack determines the container runner and build tools, while project scale pre-fills recommended CI/CD stages automatically.'
+            )}
+          </p>
+        </div>
+
+        ${
+          shrine
+            ? renderYaeStoryBox({
+                image: 'yae1',
+                speaker: 'Yae Miko',
+                role: tx('Pemilihan Gulungan', 'Scroll Selection'),
+                text: tx(
+                  'Pilih stack utama dan skala proyekmu. Aku sudah menyiapkan preset dari MVP kilat hingga gerbang DevSecOps penuh.',
+                  'Choose your main stack and project scale. I have prepared presets ranging from a swift MVP to a full DevSecOps gate.'
+                ),
+                alt: tx('Yae Miko memegang kartu preset', 'Yae Miko holding preset cards'),
+              })
+            : ''
+        }
+
+        ${stackSection}
+          <div class="soft-note">
+            ${tx(
+              '<strong>Project gabungan / monorepo?</strong> Untuk Laravel + frontend Vite/Node, pilih <strong>Laravel</strong> (opsi <code class="mono">withNode</code> tersedia di langkah berikut). Untuk monorepo multi-service, Anda bisa mengatur <code class="mono">workDir</code> per service pada halaman generator.',
+              '<strong>Fullstack / monorepo project?</strong> For Laravel + Vite/Node frontend, choose <strong>Laravel</strong> (the <code class="mono">withNode</code> option is available in the next step). For multi-service monorepos, set <code class="mono">workDir</code> per service on the generator page.'
+            )}
+          </div>
+        </div>
+
+        ${levelSection}
+
+        <div class="wizard-nav">
+          <button type="button" class="clay-btn" data-go-page="${backPage}">
+            ${ICONS.arrowLeft}
+            <span>${tx('Kembali', 'Back')}</span>
+          </button>
+          <button type="button" class="clay-btn clay-btn-primary" data-go-page="${nextPage}">
             <span>${tx('Lanjut: Pilih CI/CD &amp; Generate', 'Next: Configure CI/CD &amp; Generate')}</span>
             ${ICONS.arrowRight}
           </button>
@@ -738,7 +962,7 @@
                 </div>`
               : ''
           }
-          <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
+          ${isShrineMode() ? '<div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>' : '<hr class="pro-divider" />'}
           ${stackFields}
         </div>
       `;
@@ -772,7 +996,7 @@
                       })
                     : ''
                 }
-                <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
+                ${isShrineMode() ? '<div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>' : '<hr class="pro-divider" />'}
                 <div class="soft-note" style="margin-top:4px;">
                   ${tx(
                     '<strong>Trivy Source Code Scan (<code class="mono">trivy fs</code>)</strong> — Memindai kode, lockfile, dan konfigurasi repo terhadap CVE Kritis tanpa perlu menunggu build Docker.',
@@ -837,7 +1061,7 @@
                   ${textFieldHtml({ id: 'cfg-dimg', path: 'docker.imageName', label: tx('Nama Image', 'Image Name'), value: state.docker.imageName, placeholder: 'my-org/app-name' })}
                   ${textFieldHtml({ id: 'cfg-dtags', path: 'docker.additionalTags', label: tx('Additional Tags (pisah koma)', 'Additional Tags (comma-separated)'), value: state.docker.additionalTags, placeholder: 'latest' })}
                 </div>
-                <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
+                ${isShrineMode() ? '<div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>' : '<hr class="pro-divider" />'}
                 ${toggleHtml({ path: 'docker.scanImageEnabled', checked: state.docker.scanImageEnabled, label: 'Trivy Container Image Scan (trivy image)', description: tx('Periksa CVE pada OS & library di dalam Docker image sebelum push.', 'Scan OS & libraries inside the Docker image for CVEs before push.'), badge: 'Trivy Image' })}
                 ${
                   state.docker.scanImageEnabled
@@ -914,7 +1138,7 @@
             : ''
         }
 
-        <div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>
+        ${isShrineMode() ? '<div class="shimenawa-divider" aria-hidden="true"><span>✦</span></div>' : '<hr class="pro-divider" />'}
         ${toggleHtml({ path: 'notifications.enabled', checked: state.notifications.enabled, label: tx('Kirim Notifikasi Build', 'Send Build Notifications'), description: tx('Beritahu tim saat pipeline sukses atau gagal.', 'Notify your team when a pipeline succeeds or fails.') })}
         ${
           state.notifications.enabled
@@ -955,6 +1179,7 @@
   }
 
   function renderRightOutputPanel() {
+    const shrine = isShrineMode();
     const flow = getPipelineFlowSteps(state);
     const warnings = getValidationWarnings(state);
     const credentials = getRequiredCredentials(state);
@@ -963,12 +1188,36 @@
     const tabMeta = OUTPUT_TABS.find((t) => t.id === outputTab) || OUTPUT_TABS[0];
     const hasManualEdit = typeof manualEdits[outputTab] === 'string';
 
+    const codeFrameMarkup = `
+        <div class="code-frame">
+          <div class="code-bar">
+            <span>${esc(tabMeta.filename)} ${hasManualEdit ? tx('· Diedit Manual', '· Edited Manually') : ''}</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${hasManualEdit ? `<button type="button" id="sync-auto-btn" class="out-tab" style="min-height:28px;padding:2px 8px;">${tx('Sync Ulang', 'Re-sync')}</button>` : ''}
+              <span>${lines.length} ${tx('baris', 'lines')}</span>
+            </div>
+          </div>
+          ${
+            editMode
+              ? `<textarea id="manual-code-editor" class="code-editor pane-scroll" spellcheck="false" aria-label="${tx('Editor manual', 'Manual editor')} ${esc(tabMeta.filename)}">${esc(code)}</textarea>`
+              : `<div class="code-scroll pane-scroll">
+                  <pre class="code-pre"><code>${lines
+                    .map(
+                      (line, i) =>
+                        `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-txt">${esc(line || ' ')}</span></div>`
+                    )
+                    .join('')}</code></pre>
+                </div>`
+          }
+        </div>
+    `;
+
     return `
-      <div class="flow-strip" aria-label="Urutan stage aktif">
+      <div class="flow-strip" aria-label="${tx('Urutan stage aktif', 'Active pipeline stage flow')}">
         ${flow
           .map(
             (s) =>
-              `<span class="flow-chip ${!s.active ? 'off' : s.gate ? 'gate' : ''}"><span class="flow-gate-cap" aria-hidden="true"></span><span>${esc(s.label)}</span></span>`
+              `<span class="flow-chip ${!s.active ? 'off' : s.gate ? 'gate' : ''}">${shrine ? '<span class="flow-gate-cap" aria-hidden="true"></span>' : ''}<span>${esc(s.label)}</span></span>`
           )
           .join('')}
       </div>
@@ -1002,7 +1251,9 @@
             </button>
             ${
               isCopied
-                ? `<span class="omamori-toast" role="status"><span class="omamori-toast-cord" aria-hidden="true"></span>${tx('Tersalin', 'Copied')}</span>`
+                ? shrine
+                  ? `<span class="omamori-toast" role="status"><span class="omamori-toast-cord" aria-hidden="true"></span>${tx('Tersalin', 'Copied')}</span>`
+                  : `<span class="pro-toast" role="status">${tx('Tersalin', 'Copied')}</span>`
                 : ''
             }
           </span>
@@ -1014,36 +1265,20 @@
 
       <span class="sr-only" aria-live="polite">${isCopied ? tx(`Kode ${tabMeta.filename} disalin ke clipboard`, `${tabMeta.filename} copied to clipboard`) : ''}</span>
 
-      <div class="ema-frame">
-        <div class="ema-cord" aria-hidden="true">
-          <svg viewBox="0 0 120 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 24 Q60 2 102 24" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M18 24 Q60 2 102 24" stroke="#f5c36c" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round" />
-            <circle cx="60" cy="8" r="4" fill="#f5c36c" />
-          </svg>
-        </div>
-        <div class="code-frame">
-          <div class="code-bar">
-            <span>${esc(tabMeta.filename)} ${hasManualEdit ? tx('· Diedit Manual', '· Edited Manually') : ''}</span>
-            <div style="display:flex;align-items:center;gap:10px;">
-              ${hasManualEdit ? `<button type="button" id="sync-auto-btn" class="out-tab" style="min-height:28px;padding:2px 8px;">${tx('Sync Ulang', 'Re-sync')}</button>` : ''}
-              <span>${lines.length} ${tx('baris', 'lines')}</span>
-            </div>
-          </div>
-          ${
-            editMode
-              ? `<textarea id="manual-code-editor" class="code-editor pane-scroll" spellcheck="false" aria-label="${tx('Editor manual', 'Manual editor')} ${esc(tabMeta.filename)}">${esc(code)}</textarea>`
-              : `<div class="code-scroll pane-scroll">
-                  <pre class="code-pre"><code>${lines
-                    .map(
-                      (line, i) =>
-                        `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-txt">${esc(line || ' ')}</span></div>`
-                    )
-                    .join('')}</code></pre>
-                </div>`
-          }
-        </div>
-      </div>
+      ${
+        shrine
+          ? `<div class="ema-frame">
+              <div class="ema-cord" aria-hidden="true">
+                <svg viewBox="0 0 120 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 24 Q60 2 102 24" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M18 24 Q60 2 102 24" stroke="#f5c36c" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round" />
+                  <circle cx="60" cy="8" r="4" fill="#f5c36c" />
+                </svg>
+              </div>
+              ${codeFrameMarkup}
+            </div>`
+          : codeFrameMarkup
+      }
 
       ${
         credentials.length > 0
@@ -1056,8 +1291,10 @@
     `;
   }
 
-  // Halaman 5: Split 2 Kolom dengan scroll terpisah & pas di layar
-  function renderPage5() {
+  // Halaman Generator (Step 4 di Pro, Step 5 di Shrine)
+  function renderGeneratorPage() {
+    const shrine = isShrineMode();
+    const backPage = shrine ? 4 : 3;
     const stackLabel = STACK_DEFINITIONS[state.type]?.label || state.type;
     const levelLabel =
       (currentLang === 'en' && LEVEL_EN[state.level]?.label) ||
@@ -1068,7 +1305,7 @@
       <div class="page-wrap">
         <div class="p4-bar">
           <div class="p4-bar-left">
-            <button type="button" class="clay-btn" data-go-page="4" style="min-height:40px;padding:7px 14px;">
+            <button type="button" class="clay-btn" data-go-page="${backPage}" style="min-height:40px;padding:7px 14px;">
               ${ICONS.arrowLeft}
               <span>${tx('Kembali', 'Back')}</span>
             </button>
@@ -1107,6 +1344,10 @@
         </div>
       </div>
     `;
+  }
+
+  function renderProBackdrop() {
+    return '<div class="pro-backdrop" aria-hidden="true"></div>';
   }
 
   function renderShrineBackdrop() {
@@ -1386,21 +1627,38 @@
   function renderApp() {
     const leftScroll = document.getElementById('left-config-panel')?.scrollTop || 0;
     const rightScroll = document.getElementById('right-output-panel')?.scrollTop || 0;
-    const shouldAnimateDialog = animatePage || !document.body.dataset.yaeMounted;
+    const shrine = isShrineMode();
+    const shouldAnimateDialog = shrine && (animatePage || !document.body.dataset.yaeMounted);
 
     const root = document.getElementById('app');
     let pageHtml = '';
-    if (currentPage === 1) pageHtml = renderPage1();
-    else if (currentPage === 2) pageHtml = renderPage2();
-    else if (currentPage === 3) pageHtml = renderPage3();
-    else if (currentPage === 4) pageHtml = renderPage4();
-    else pageHtml = renderPage5();
+    if (shrine) {
+      if (currentPage === 1) pageHtml = renderPage1();
+      else if (currentPage === 2) pageHtml = renderShrineAdvisoryPage();
+      else if (currentPage === 3) pageHtml = renderPrerequisitesPage();
+      else if (currentPage === 4) pageHtml = renderProfilePage();
+      else pageHtml = renderGeneratorPage();
+    } else {
+      if (currentPage === 1) pageHtml = renderPage1();
+      else if (currentPage === 2) pageHtml = renderPrerequisitesPage();
+      else if (currentPage === 3) pageHtml = renderProfilePage();
+      else pageHtml = renderGeneratorPage();
+    }
 
     animatePage = false;
     animateTab = false;
 
+    document.documentElement.setAttribute('data-theme', uiTheme);
+    document.title = shrine
+      ? 'Narukami Jenkinsfile Generator — Grand Narukami Shrine Edition'
+      : 'Self-Service Jenkinsfile Generator — Multi-Stack CI/CD';
+
+    const secretTitle = shrine
+      ? tx('Kembali ke mode profesional', 'Switch to Professional mode')
+      : tx('Beralih ke mode tersembunyi', 'Switch display mode');
+
     root.innerHTML = `
-      ${renderShrineBackdrop()}
+      ${shrine ? renderShrineBackdrop() : renderProBackdrop()}
       <div class="app-shell">
         ${renderHeader()}
         <main class="stage-main">
@@ -1409,8 +1667,18 @@
         <footer class="footer">
           <div class="container footer-inner">
             <span>100% Static Client-Side · Zero Dependencies</span>
-            <span class="footer-dot" aria-hidden="true">✦</span>
-            <span>Fan-made, non-commercial. Not affiliated with or endorsed by HoYoverse.</span>
+            <button
+              type="button"
+              class="secret-theme-trigger"
+              data-toggle-theme
+              aria-label="${esc(secretTitle)}"
+              title="${esc(secretTitle)}"
+            >✦</button>
+            <span>${
+              shrine
+                ? 'Fan-made, non-commercial. Not affiliated with or endorsed by HoYoverse.'
+                : 'Jenkins Shared Library CI/CD Generator'
+            }</span>
           </div>
         </footer>
       </div>
@@ -1418,7 +1686,9 @@
 
     document.documentElement.lang = currentLang;
     document.body.dataset.yaeMounted = '1';
-    runYaeTypewriter(shouldAnimateDialog);
+    if (shrine) {
+      runYaeTypewriter(shouldAnimateDialog);
+    }
 
     const leftEl = document.getElementById('left-config-panel');
     const rightEl = document.getElementById('right-output-panel');
@@ -1479,7 +1749,89 @@
     URL.revokeObjectURL(url);
   }
 
+  let isThemeTransitioning = false;
+
+  function applyThemeSwitch(nextTheme) {
+    const prevShrine = isShrineMode();
+    uiTheme = nextTheme;
+    if (prevShrine && uiTheme === 'pro') {
+      if (currentPage === 2 || currentPage === 3) currentPage = 2;
+      else if (currentPage === 4) currentPage = 3;
+      else if (currentPage >= 5) currentPage = 4;
+    } else if (!prevShrine && uiTheme === 'shrine') {
+      if (currentPage === 2) currentPage = 3;
+      else if (currentPage === 3) currentPage = 4;
+      else if (currentPage >= 4) currentPage = 5;
+    }
+    animatePage = true;
+    try {
+      localStorage.setItem('jenkins_ui_theme', uiTheme);
+    } catch (_) {}
+    renderApp();
+  }
+
+  function runBubbleThemeTransition(triggerEl) {
+    if (isThemeTransitioning) return;
+    const nextTheme = isShrineMode() ? 'pro' : 'shrine';
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || !triggerEl) {
+      applyThemeSwitch(nextTheme);
+      return;
+    }
+
+    isThemeTransitioning = true;
+    const rect = triggerEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const radius = Math.ceil(Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy))) + 48;
+
+    const curtain = document.createElement('div');
+    curtain.className = `theme-bubble-curtain ${nextTheme === 'shrine' ? 'to-shrine' : 'to-pro'}`;
+    curtain.setAttribute('aria-hidden', 'true');
+
+    const orb = document.createElement('span');
+    orb.className = 'theme-bubble-orb';
+    orb.style.left = `${cx}px`;
+    orb.style.top = `${cy}px`;
+    orb.style.width = `${radius * 2}px`;
+    orb.style.height = `${radius * 2}px`;
+    curtain.appendChild(orb);
+    document.body.appendChild(curtain);
+
+    // Force initial layout before expanding smoothly via transform
+    orb.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      curtain.classList.add('expanding');
+    });
+
+    let switched = false;
+    const finishExpand = () => {
+      if (switched) return;
+      switched = true;
+      applyThemeSwitch(nextTheme);
+      requestAnimationFrame(() => {
+        curtain.classList.add('revealing');
+        setTimeout(() => {
+          curtain.remove();
+          isThemeTransitioning = false;
+        }, 320);
+      });
+    };
+
+    orb.addEventListener('transitionend', finishExpand, { once: true });
+    setTimeout(finishExpand, 520);
+  }
+
   document.addEventListener('click', (e) => {
+    const themeToggleBtn = e.target.closest('[data-toggle-theme]');
+    if (themeToggleBtn) {
+      runBubbleThemeTransition(themeToggleBtn);
+      return;
+    }
+
     const langBtn = e.target.closest('[data-lang]');
     if (langBtn) {
       const nextLang = langBtn.getAttribute('data-lang') === 'en' ? 'en' : 'id';
